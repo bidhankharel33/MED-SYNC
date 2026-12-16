@@ -1,0 +1,60 @@
+{
+  "database": {
+    "rules": "database.rules.json"
+  },
+  "hosting": {
+    "target": "medsync-website",
+    "public": ".",
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "/MED-SYNC-login.html",
+        "type": 302
+      },
+      {
+        "source": "/login",
+        "destination": "/MED-SYNC-login.html",
+        "type": 302
+      }
+    ],
+    "ignore": [
+      "firebase.json",
+      "README.md",
+      "database.rules.json",
+      "FIREBASE_SETUP.md",
+      "**/.*",
+      "**/node_modules/**",
+      "functions/**",
+      "rule.json",
+      "*.md"
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "DENY"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          }
+        ]
+      },
+      {
+        "source": "**/*.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ]
+  }
+}

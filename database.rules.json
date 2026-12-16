@@ -1,0 +1,17 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "medsyncAccess": {
+      ".read": false,
+      ".write": false
+    },
+    "medsync": {
+      ".read": "auth != null && (auth.uid === 'ZaEYeRuVZjRnjUm6UVFG7xdKn9A2' || root.child('medsyncAccess/' + auth.uid + '/role').val() === 'guardian' || root.child('medsyncAccess/' + auth.uid + '/role').val() === 'patient')",
+      ".write": "auth != null && (auth.uid === 'ZaEYeRuVZjRnjUm6UVFG7xdKn9A2' || root.child('medsyncAccess/' + auth.uid + '/role').val() === 'guardian')",
+      "events": {
+        ".indexOn": ["receivedAtMs"]
+      }
+    }
+  }
+}

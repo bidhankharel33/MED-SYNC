@@ -1,0 +1,2094 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MED-SYNC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eff1;--ink:#14303a;--mute:#52707b;--panel:#fff;--line:#c9d6db;--teal:#0f6e66;--warn:#b45309;--warnbg:#fff1d6;--bad:#b3261e;--badbg:#fde4e1;--ok:#1f7a4d;--red:#c8372d;--blue:#2a61c9;--green:#2c8a55;--orange:#f59e0b;--purple:#8b5cf6;--pink:#ec4899;--ease-ui:cubic-bezier(.2,.8,.2,1);--shadow-brand:rgba(15,110,102,.14)}
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:clip}
+body{min-width:0;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible","Noto Sans Devanagari","Noto Sans Tamil",system-ui,sans-serif}
+body:after{content:"";position:fixed;right:18px;bottom:16px;width:190px;height:127px;background:url("MED-SYNC-logo.png") center/contain no-repeat;opacity:.045;pointer-events:none;z-index:20}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:1.6rem;line-height:1.2}
+h1 small{display:block;font-size:.95rem;font-weight:400;opacity:.8;margin-top:2px}
+h1.brand-heading{display:flex;align-items:center;gap:12px}
+.brand-heading .brand-logo{width:126px;height:84px;object-fit:contain;filter:brightness(1.45) saturate(1.15)}
+.brand-heading small{max-width:210px;margin-top:0}
+h2{font-size:1.15rem;margin:0 0 10px}
+.status{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:5px 13px;background:#ffffff1f;font-size:.95rem}
+.dot{width:11px;height:11px;border-radius:50%;background:#9aa;display:inline-block}
+.dot.on{background:#4ade80}.dot.off{background:#f87171}
+select,button,input{font:inherit;color:inherit}
+select{border-radius:8px;padding:5px 8px;border:1px solid #ffffff55;background:#ffffff14;color:#fff}
+select option{color:#000}
+button{--button-shadow:var(--shadow-brand);max-width:100%;white-space:nowrap;cursor:pointer;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:#fff;padding:6px 14px;box-shadow:0 2px 6px var(--button-shadow);transition:transform .16s var(--ease-ui),background-color .16s var(--ease-ui)}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 10px var(--button-shadow)}
+button:active:not(:disabled){transform:translateY(1px) scale(.98);box-shadow:0 1px 3px var(--button-shadow)}
+button:disabled{cursor:not-allowed;opacity:.62;box-shadow:0 1px 3px var(--button-shadow)}
+button.ghost{--button-shadow:rgba(15,110,102,.12);background:transparent;color:var(--teal)}
+header button{--button-shadow:rgba(0,0,0,.22);background:#fff;color:var(--ink);border-color:#fff}
+.write-status{min-height:1.25rem;margin:10px 0 0;color:var(--muted,#52707b);font-size:.88rem}
+.write-status.error{color:var(--bad)}
+.write-status.success{color:var(--ok)}
+:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+main{padding:20px}
+.demo{background:var(--warnbg);color:var(--warn);padding:8px 20px;font-size:.95rem}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:20px;align-items:stretch}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.layout>aside{display:flex;min-width:0}
+.layout>aside>.panel{display:flex;flex:1;flex-direction:column;min-height:0}
+.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(15,110,102,.06)}
+#alerts{margin-bottom:20px;display:grid;gap:8px}
+.al{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border-left:6px solid var(--warn);background:var(--warnbg);box-shadow:0 2px 8px rgba(180,83,9,.08)}
+.al>span{min-width:0;flex:1;overflow-wrap:anywhere}
+.al.bad{border-color:var(--bad);background:var(--badbg);box-shadow:0 2px 8px rgba(179,38,30,.08)}
+.al.fine{border-color:var(--ok);background:#e3f4ea;box-shadow:0 2px 8px rgba(31,122,77,.08)}
+.al button{padding:3px 10px}
+.al.bad button{--button-shadow:rgba(179,38,30,.2)}
+@media(max-width:600px){#alerts{max-height:min(28vh,220px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}.al{padding:8px 10px;gap:8px}}
+.comps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.comps{grid-template-columns:1fr}}
+.simple-comp{border-top:4px solid var(--comp-color)}
+.simple-comp .slot-preview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.simple-comp .slot-preview-item{min-width:0;padding:7px 5px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:center}
+.simple-comp .slot-preview-item i{display:inline-block;width:8px;height:8px;margin-right:4px;border-radius:50%;background:var(--slot-color)}
+.simple-comp .slot-preview-item span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem;color:var(--mute)}
+.simple-comp .comp-medicine{margin:2px 0 10px;color:var(--mute);font-size:.9rem}
+.simple-comp .edit-stock{width:100%;margin-top:10px}
+.camera-section{margin-top:26px}
+.camera-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:12px}
+.camera-section-heading h2{margin:0}
+.camera-section-heading p{margin:3px 0 0;color:var(--mute);font-size:.9rem}
+.camera-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.camera-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
+.camera-field{display:grid;gap:5px;font-size:.88rem;color:var(--mute)}
+.camera-field input{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;color:var(--ink)}
+.camera-help{margin:5px 0 0;color:var(--mute);font-size:.8rem}
+.camera-actions{display:flex;gap:8px}
+.camera-actions button{min-height:42px}
+.camera-actions button:disabled{cursor:not-allowed;opacity:.5}
+.camera-frame{position:relative;display:grid;place-items:center;min-height:340px;margin-top:16px;overflow:hidden;border-radius:12px;background:#101a17}
+.camera-frame img{display:block;width:100%;max-height:68vh;object-fit:contain}
+.camera-frame img[hidden],.camera-placeholder[hidden]{display:none}
+.camera-placeholder{max-width:560px;padding:24px;color:#e9f1ed;text-align:center;font-size:.9rem}
+@media(max-width:600px){.camera-section-heading{align-items:flex-start}.camera-controls{grid-template-columns:1fr}.camera-actions{justify-content:flex-end}.camera-frame{min-height:220px}}
+.stock-dialog-backdrop{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(20,48,58,.38)}
+.stock-dialog-backdrop.open{display:flex}
+.stock-dialog{width:min(470px,100%);max-height:90vh;overflow-y:auto;padding:23px;border-radius:18px;background:#fff;box-shadow:0 20px 60px rgba(20,48,58,.24)}
+.stock-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.stock-dialog-header h2{margin:0;font-size:1.25rem}
+.stock-dialog-header p{margin:4px 0 0;color:var(--mute)}
+.stock-dialog-close{--button-shadow:rgba(180,83,9,.16);border:0;background:transparent;color:var(--warn);font-size:1.35rem;line-height:1}
+.stock-dialog-field{display:grid;gap:6px;margin-bottom:14px;font-size:.88rem;color:var(--ink);font-weight:700}
+.stock-dialog-field[hidden]{display:none}
+.stock-dialog-field input,.stock-dialog-field select{width:100%;height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.stock-dialog-help{margin:8px 0 14px;color:var(--mute);font-size:.82rem;line-height:1.45}
+.medication-rows{display:grid;gap:9px}
+.medication-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.65fr) auto;align-items:end;gap:8px}
+.medication-row label{display:grid;gap:4px;color:var(--ink);font-size:.8rem}
+.medication-row input{width:100%;min-width:0;height:40px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.medication-row button{min-height:40px;padding:6px 9px}
+.medication-list-actions{display:flex;justify-content:flex-start;margin-top:8px}
+.medication-list-actions button{padding:4px 10px}
+.stock-dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.stock-dialog-actions button{min-width:92px}
+.comp{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.comp .band{height:12px}
+.comp .body{padding:14px;display:grid;gap:10px}
+.comp h3 .compartment-name{text-transform:uppercase;letter-spacing:.03em}
+.section-hint{margin:-4px 0 12px;color:var(--mute);font-size:.92rem}
+.comp-summary{display:grid;gap:8px;padding:10px 12px;border-radius:10px;background:#f2f6f7}
+.slot-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.slot-list{grid-template-columns:1fr}}
+.slot-picker{display:grid;gap:7px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#f8fafb}
+.slot-picker-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.slot-picker-head strong{font-size:.9rem}
+.slot-picker-actions{display:flex;gap:4px}
+.slot-picker-actions button{padding:2px 7px;font-size:.78rem}
+.slot-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.slot-toggle{display:flex;align-items:center;gap:4px;min-width:0;padding:5px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}
+.slot-toggle input{margin:0;accent-color:var(--teal)}
+.slot-toggle span{display:grid;min-width:0;line-height:1.2}
+.slot-toggle b{font-size:.8rem}
+.slot-toggle small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem;color:var(--mute)}
+.med-slot[hidden]{display:none}
+.med-slot{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.med-slot.low{border-color:var(--bad);background:#fffafa}
+.slot-heading{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.pouch-swatch{position:relative;width:22px;height:28px;border-radius:6px 6px 8px 8px;border:2px solid #fff;box-shadow:0 0 0 1px #8aa0a8;flex:none}
+.pouch-swatch:before{content:"";position:absolute;top:4px;left:2px;right:2px;border-top:1px dashed #ffffffbb}
+.slot-heading strong{font-size:.98rem}
+.slot-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.slot-fields label{display:grid;gap:4px;font-size:.82rem}
+.slot-fields input,.slot-fields select{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;padding:7px 8px;background:#fff;color:var(--ink)}
+.slot-stock{margin-top:9px}
+.slot-stock .bar{margin-top:5px}
+.slot-save{margin-top:10px}
+.slot-save button{width:100%}
+.comp h3{margin:0;font-size:1.1rem;display:flex;justify-content:space-between;gap:8px}
+.tag{font-size:.85rem;border-radius:6px;padding:1px 8px;background:#e6eef0}
+.tag.open{background:var(--badbg);color:var(--bad);font-weight:700}
+.bar{height:12px;border-radius:6px;background:#e1e9ec;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.bar i.low{background:var(--bad)}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:.95rem}
+.kv span:first-child{color:var(--mute)}
+.row{display:flex;gap:6px}
+.row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+label{font-size:.88rem;color:var(--mute)}
+.sens{display:grid;gap:10px;margin-bottom:20px}
+.s{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:#eef4f6}
+.s.hit{background:var(--warnbg);font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{background:transparent;color:var(--teal);padding:3px 11px}
+.chips button.on{background:var(--teal);color:#fff}
+#log{flex:1;min-height:0;list-style:none;margin:0;padding:0;overflow:auto}
+#log li{padding:9px 0;display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;font-size:.95rem;overflow-wrap:anywhere}
+#log li+li{margin-top:3px}
+#log time{color:var(--mute)}
+#log b.bad{color:var(--bad)}#log b.warn{color:var(--warn)}
+.activity-log-actions{display:flex;justify-content:center;padding-top:10px}
+.activity-log-actions button{min-width:120px}
+.report-entry{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#openReports{font-weight:700}
+.report-panel{display:grid;gap:14px;margin-bottom:20px}
+.report-panel[hidden]{display:none}
+.report-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.report-head p{margin:0;color:var(--mute)}
+.report-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.report-controls label{display:grid;gap:5px}
+.report-controls input,.report-controls select{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;color:var(--ink)}
+.report-panel h3{margin:0 0 8px;font-size:1rem}
+.report-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.report-slot-choice{display:flex;align-items:flex-start;gap:8px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#f8fafb;color:var(--ink);cursor:pointer}
+.report-slot-choice input{margin:4px 0 0;accent-color:var(--teal)}
+.report-slot-choice span{display:grid;gap:2px}
+.report-slot-choice small{color:var(--mute)}
+.report-actions{display:flex;gap:8px;flex-wrap:wrap}
+.report-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.report-stat{padding:10px 12px;border-radius:9px;background:#eef4f6}
+.report-stat span{display:block;color:var(--mute);font-size:.85rem}
+.report-stat b{font-size:1.15rem}
+.report-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.report-card{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.report-card h3{display:flex;justify-content:space-between;gap:8px;margin:0 0 4px}
+.report-card p{margin:3px 0;color:var(--mute)}
+.report-card ul{list-style:none;padding:0;margin:8px 0 0}
+.report-card li{padding:7px 0;display:grid;grid-template-columns:62px minmax(0,1fr);gap:7px;overflow-wrap:anywhere}
+.report-card li+li{margin-top:3px}
+.report-card time{color:var(--mute)}
+.report-unassigned{padding:12px;border:1px dashed var(--line);border-radius:10px}
+.report-unassigned h3{margin-bottom:4px}
+.report-empty{padding:12px;border-radius:9px;background:#f2f6f7;color:var(--mute)}
+.medication-stock-panel{display:grid;gap:14px;margin-bottom:20px}
+.medication-stock-panel[hidden]{display:none}
+.medication-stock-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.medication-stock-heading p{margin:0;color:var(--mute)}
+.medication-stock-heading h2{margin-bottom:4px}
+.medication-stock-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.medication-stock-card{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.medication-stock-card h3{margin:0 0 10px;font-size:1.05rem}
+.medication-stock-card p{margin:4px 0;color:var(--mute)}
+.medication-stock-count{display:flex;align-items:baseline;gap:6px;margin:6px 0;font-size:1.5rem;font-weight:700;color:var(--ink)}
+.medication-stock-count small{font-size:.9rem;font-weight:400;color:var(--mute)}
+.medication-stock-card.low{border-color:var(--bad);background:#fffafa}
+.medication-stock-status{display:inline-block;padding:2px 8px;border-radius:20px;background:#e3f4ea;color:var(--ok);font-size:.82rem}
+.medication-stock-card.low .medication-stock-status{background:var(--badbg);color:var(--bad)}
+.medication-stock-card button{width:100%;margin-top:10px}
+.medication-stock-empty{padding:12px;border-radius:9px;background:#f2f6f7;color:var(--mute)}
+.loading-view{display:grid;gap:14px;margin-bottom:20px}
+.loading-view[hidden]{display:none}
+.loading-copy{margin:0;color:var(--mute);font-weight:700}
+.loading-skeleton{position:relative;overflow:hidden;border-radius:12px;background:#dce6e9}
+.loading-skeleton:after{position:absolute;inset:0;content:"";transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);animation:skeleton-shimmer 1.35s ease-in-out infinite}
+.loading-patient[hidden],.loading-guardian[hidden]{display:none}
+.loading-patient{display:grid;gap:18px}
+.loading-patient-hero{height:112px}
+.loading-next-dose{height:142px}
+.loading-plan-title{width:min(230px,45%);height:24px}
+.loading-plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.loading-plan-card{height:90px}
+.loading-alerts{display:grid;gap:8px}
+.loading-alert{height:42px}
+.loading-controls{display:flex;justify-content:flex-end;gap:8px}
+.loading-control{width:142px;height:40px}
+.loading-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:20px;align-items:stretch}
+.loading-main{min-width:0}
+.loading-section-title{width:min(210px,55%);height:25px;margin-bottom:12px}
+.loading-compartments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.loading-compartment{min-height:260px}
+.loading-activity{min-height:340px}
+.loading-camera{height:230px;margin-top:8px}
+@keyframes skeleton-shimmer{to{transform:translateX(100%)}}
+@media(max-width:900px){.loading-layout{grid-template-columns:1fr}.loading-compartments{grid-template-columns:1fr}}
+@media(max-width:600px){.loading-control{width:125px}.loading-activity{min-height:240px}.loading-compartment{min-height:210px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:hover:not(:disabled),button:active:not(:disabled){transform:none}.loading-skeleton:after{animation:none;transform:none;background:rgba(255,255,255,.3)}}
+.alert-control{position:relative}
+.alert-toggle-notice{position:absolute;right:0;bottom:calc(100% + 10px);z-index:30;display:flex;align-items:center;gap:8px;white-space:nowrap;padding:8px 12px;border:1px solid #b8dfc8;border-radius:10px;background:#f0fbf4;color:#1f7a4d;font-size:.84rem;font-weight:700;box-shadow:0 5px 16px rgba(31,122,77,.14);opacity:0;transform:translateY(7px) scale(.94);transform-origin:bottom right;transition:opacity .18s ease,transform .18s ease}
+.alert-toggle-notice[hidden]{display:none}
+.alert-toggle-notice.show{opacity:1;transform:translateY(0) scale(1)}
+.alert-toggle-notice:after{position:absolute;right:18px;top:100%;width:9px;height:9px;content:"";background:#f0fbf4;border-right:1px solid #b8dfc8;border-bottom:1px solid #b8dfc8;transform:translateY(-5px) rotate(45deg)}
+.alert-notice-icon{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#c9efd7;color:#1f7a4d}
+@media(prefers-reduced-motion:reduce){.alert-toggle-notice{transition:none}}
+.inventory-dialog-backdrop{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(20,48,58,.38)}
+.inventory-dialog-backdrop.open{display:flex}
+.inventory-dialog{width:min(440px,100%);max-height:90vh;overflow-y:auto;padding:22px;border-radius:18px;background:#fff;box-shadow:0 20px 60px rgba(20,48,58,.24)}
+.inventory-dialog .stock-dialog-field select{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.inventory-dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}
+.medication-row{grid-template-columns:minmax(0,1fr) minmax(100px,.65fr) auto}
+.empty{color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.al{animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
+.patient-view{display:grid;gap:18px}
+.patient-hero{padding:24px;background:linear-gradient(135deg,#0f6e66,#174b53);color:#fff;border-radius:18px}
+.patient-hero h2{font-size:1.55rem;margin:0 0 4px}
+.patient-hero p{margin:0;opacity:.88}
+.next-dose{display:block;padding:22px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 5px 18px #14303a0d}
+.next-dose h3{margin:0;font-size:1rem;color:var(--mute)}
+.next-dose strong{display:block;font-size:clamp(2rem,7vw,3rem);line-height:1.1;margin-top:5px}
+.next-dose .dose-name{font-size:1.1rem;margin-top:6px}
+.patient-plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.patient-dose{position:relative;overflow:hidden;padding:15px 16px 15px 20px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.patient-dose:before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--dose-color,var(--teal))}
+.patient-dose time{font-size:1.25rem;font-weight:700}
+.patient-dose p{margin:3px 0 0;color:var(--mute)}
+.patient-empty{padding:18px;border-radius:12px;background:#eef4f6;color:var(--mute)}
+.patient-sensors{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.patient-sensor{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;display:flex;justify-content:space-between;gap:10px}
+header .top,header .status,.layout,.layout>*,.camera-panel,.comp,.patient-view,.patient-plan{min-width:0}
+.tag,.medication-stock-status{font-size:.875rem;font-weight:700;line-height:1.4}
+.simple-comp,.report-card,.medication-stock-card,.patient-dose{box-shadow:0 2px 8px rgba(15,110,102,.05)}
+@media(max-width:600px){.medication-stock-heading{display:grid}.medication-stock-heading .report-actions{justify-content:flex-start}.stock-dialog-actions,.inventory-dialog-actions{flex-wrap:wrap}}
+@media(max-width:380px){.medication-row{grid-template-columns:minmax(0,1fr) minmax(65px,.6fr) 40px;gap:6px}.simple-comp .slot-preview{gap:4px}.simple-comp .slot-preview-item{padding-inline:3px}}
+@media(max-width:600px){header{padding:15px}.brand-heading .brand-logo{width:96px;height:64px}.status{gap:7px}.status .pill{padding:5px 9px}main{padding:14px}.next-dose{padding:17px}body:after{width:125px;height:84px;right:10px;bottom:10px}}
+@media(max-width:420px){.slot-fields{grid-template-columns:1fr}}
+@media(max-width:500px){.medication-row{grid-template-columns:minmax(0,1fr) minmax(82px,.65fr) auto}.medication-row button{padding:5px}}
+@media(max-width:560px){.report-controls{grid-template-columns:1fr}.report-head{align-items:flex-start}.report-cards{grid-template-columns:1fr}}
+.patient-view[hidden]{display:none}
+header button.ghost{color:#fff;border-color:#ffffff75;background:transparent}
+header .login-link{color:#fff;text-decoration:none;border:1px solid #ffffff75;border-radius:8px;padding:5px 12px}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <h1 class="brand-heading"><img class="brand-logo" src="MED-SYNC-logo.png" alt="MED-SYNC"><small data-t="sub"></small></h1>
+  <div class="status">
+    <span class="pill"><span class="dot" id="dot"></span><span id="conn"></span></span>
+    <label class="pill"><span data-t="lang"></span>
+      <select id="lang" aria-label="Language">
+        <option value="en">English</option><option value="ne">नेपाली</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option>
+      </select></label>
+    <div class="alert-control">
+      <div id="alertToggleNotice" class="alert-toggle-notice" role="status" aria-live="polite" hidden>
+        <span class="alert-notice-icon" aria-hidden="true">✓</span>
+        <span data-t="alertModeOn"></span>
+      </div>
+      <button id="enable" data-t="enable"></button>
+    </div>
+    <button id="viewMode" class="ghost" type="button" aria-pressed="false"></button>
+    <button id="signOut" type="button" class="ghost" data-t="signOut"></button>
+  </div>
+</div></header>
+<div class="demo" id="demo" hidden><div class="wrap" data-t="demo"></div></div>
+<div class="wrap"><p id="writeStatus" class="write-status" role="status" aria-live="polite"></p></div>
+<main><div class="wrap">
+  <section id="loadingView" class="loading-view" role="status" aria-live="polite" aria-labelledby="loadingTitle">
+    <p id="loadingTitle" class="loading-copy" data-t="loadingTitle"></p>
+    <div id="loadingPatient" class="loading-patient" hidden aria-hidden="true">
+      <div class="loading-skeleton loading-patient-hero"></div>
+      <div class="loading-skeleton loading-next-dose"></div>
+      <div class="loading-skeleton loading-plan-title"></div>
+      <div class="loading-plan">
+        <div class="loading-skeleton loading-plan-card"></div>
+        <div class="loading-skeleton loading-plan-card"></div>
+        <div class="loading-skeleton loading-plan-card"></div>
+      </div>
+    </div>
+    <div id="loadingGuardian" class="loading-guardian" aria-hidden="true">
+      <div class="loading-alerts">
+        <div class="loading-skeleton loading-alert"></div>
+        <div class="loading-skeleton loading-alert"></div>
+      </div>
+      <div class="loading-controls">
+        <div class="loading-skeleton loading-control"></div>
+        <div class="loading-skeleton loading-control"></div>
+      </div>
+      <div class="loading-layout">
+        <div class="loading-main">
+          <div class="loading-skeleton loading-section-title"></div>
+          <div class="loading-compartments">
+            <div class="loading-skeleton loading-compartment"></div>
+            <div class="loading-skeleton loading-compartment"></div>
+            <div class="loading-skeleton loading-compartment"></div>
+          </div>
+        </div>
+        <div class="loading-skeleton loading-activity"></div>
+      </div>
+      <div class="loading-skeleton loading-camera"></div>
+    </div>
+  </section>
+  <section id="patientView" class="patient-view" hidden>
+    <div class="patient-hero"><h2 data-t="patientTitle"></h2><p data-t="patientIntro"></p></div>
+    <div id="patientNext" class="next-dose" aria-live="polite"></div>
+    <section class="panel"><h2 data-t="todayPlan"></h2><div id="patientPlan" class="patient-plan"></div></section>
+  </div>
+  <div id="guardianView" hidden>
+    <section id="alerts" aria-live="polite" tabindex="0" aria-label="Alerts"></section>
+    <div class="report-entry">
+      <button id="openReports" type="button" aria-expanded="false" aria-controls="reportPanel" data-t="dailyReports"></button>
+      <button id="openMedicationStock" type="button" aria-expanded="false" aria-controls="medicationStockPanel" data-t="medicationStockButton"></button>
+    </div>
+    <section id="reportPanel" class="panel report-panel" hidden aria-labelledby="reportTitle">
+      <div class="report-head">
+        <div><h2 id="reportTitle" data-t="reportTitle"></h2><p data-t="reportIntro"></p></div>
+        <button type="button" class="ghost" data-close-report data-t="closeReport"></button>
+      </div>
+      <div class="report-controls">
+        <label><span data-t="reportDate"></span><input id="reportDate" type="date"></label>
+        <label><span data-t="reportCompartment"></span><select id="reportCompartment"></select></label>
+      </div>
+      <div>
+        <h3 id="reportSlotsTitle" data-t="chooseSlots"></h3>
+        <div id="reportSlots" class="report-slots" role="group" aria-labelledby="reportSlotsTitle"></div>
+      </div>
+      <div class="report-actions">
+        <button type="button" class="ghost" data-report-action="all" data-t="selectAll"></button>
+        <button type="button" class="ghost" data-report-action="none" data-t="clearAll"></button>
+      </div>
+      <div id="reportOutput" aria-live="polite"></div>
+    </section>
+    <section id="medicationStockPanel" class="panel medication-stock-panel" hidden aria-labelledby="medicationStockTitle">
+      <div class="medication-stock-heading">
+        <div><h2 id="medicationStockTitle" data-t="medicationStockTitle"></h2><p data-t="medicationStockIntro"></p></div>
+        <div class="report-actions">
+          <button id="addInventoryMedication" type="button" data-t="addInventoryMedication"></button>
+          <button type="button" class="ghost" data-close-medication-stock data-t="closeReport"></button>
+        </div>
+      </div>
+      <div id="medicationStockOutput" class="medication-stock-list" aria-live="polite"></div>
+    </section>
+    <div class="layout">
+      <section>
+        <h2 data-t="comps"></h2>
+        <p class="section-hint" data-t="stockHelp"></p>
+        <div class="comps" id="comps"></div>
+      </section>
+      <aside>
+        <div class="panel"><h2 data-t="events"></h2>
+          <div class="chips" id="chips"></div>
+          <ul id="log"></ul>
+          <div class="activity-log-actions"><button id="readMoreLog" type="button" class="ghost" hidden></button></div>
+        </div>
+      </aside>
+    </div>
+    <section class="camera-section" aria-labelledby="cameraHeading">
+      <div class="camera-section-heading">
+        <div><h2 id="cameraHeading" data-t="cameraView"></h2><p data-t="cameraViewHelp"></p></div>
+        <div id="cameraStatus" class="section-hint" role="status" aria-live="polite"></div>
+      </div>
+      <div class="camera-panel">
+        <form id="cameraForm">
+          <div class="camera-controls">
+            <div>
+              <label class="camera-field" for="cameraUrlInput"><span data-t="cameraStreamUrl"></span>
+                <input id="cameraUrlInput" type="text" inputmode="url" maxlength="512" autocomplete="off" placeholder="http://10.10.11.52:81/stream">
+              </label>
+              <p class="camera-help" data-t="cameraHelp"></p>
+            </div>
+            <div class="camera-actions">
+              <button id="cameraStartButton" type="submit" data-t="cameraStart"></button>
+              <button id="cameraStopButton" type="button" class="ghost" data-t="cameraStop" disabled></button>
+            </div>
+          </div>
+        </form>
+        <div class="camera-frame">
+          <div id="cameraPlaceholder" class="camera-placeholder" role="status" aria-live="polite" data-t="cameraStartHint"></div>
+          <img id="cameraImage" alt="Live camera feed" referrerpolicy="no-referrer" hidden>
+        </div>
+      </div>
+    </section>
+  </div>
+</div></main>
+
+<div id="stockDialog" class="stock-dialog-backdrop" role="presentation">
+  <section class="stock-dialog" role="dialog" aria-modal="true" aria-labelledby="stockDialogTitle">
+    <div class="stock-dialog-header">
+      <div><h2 id="stockDialogTitle" data-t="editMedicineStock"></h2><p id="stockDialogSubtitle"></p></div>
+      <button id="stockDialogClose" class="stock-dialog-close" type="button" aria-label="Close">×</button>
+    </div>
+    <form id="stockEditForm">
+      <input id="stockEditCompartment" type="hidden">
+      <label class="stock-dialog-field" for="stockEditSlot"><span data-t="slot"></span>
+        <select id="stockEditSlot">
+          <option value="slot1">Slot 1</option><option value="slot2">Slot 2</option>
+          <option value="slot3">Slot 3</option><option value="slot4">Slot 4</option>
+        </select>
+      </label>
+      <div class="stock-dialog-field">
+        <span data-t="medicationsInPouch"></span>
+        <div id="stockEditMedicines" class="medication-rows"></div>
+        <datalist id="inventoryMedicineNames"></datalist>
+        <div class="medication-list-actions">
+          <button id="addPouchMedication" type="button" class="ghost" data-t="addMedication"></button>
+        </div>
+        <p class="stock-dialog-help" data-t="medicationDoseHelp"></p>
+      </div>
+      <label class="stock-dialog-field" for="stockEditTime"><span data-t="doseTime"></span>
+        <input id="stockEditTime" type="text" inputmode="text" maxlength="8" placeholder="8:00 AM" autocomplete="off" required>
+      </label>
+      <label class="stock-dialog-field" for="stockEditQuantity"><span data-t="pouchesRemaining"></span>
+        <input id="stockEditQuantity" type="number" min="0" max="1000000" step="1" required>
+      </label>
+      <label id="stockEditCapacityField" class="stock-dialog-field" for="stockEditCapacity"><span data-t="pouchCapacity"></span>
+        <input id="stockEditCapacity" type="number" min="1" max="100000" required>
+      </label>
+      <label class="stock-dialog-field" for="stockEditThreshold"><span data-t="lowStockThreshold"></span>
+        <input id="stockEditThreshold" type="number" min="0" max="1000000" step="1" required>
+      </label>
+      <label class="stock-dialog-field" for="stockEditColor"><span data-t="pouchColor"></span>
+        <select id="stockEditColor">
+          <option value="blue">Blue</option><option value="green">Green</option>
+          <option value="orange">Orange</option><option value="purple">Purple</option>
+        </select>
+      </label>
+      <div class="stock-dialog-actions">
+        <button id="stockDialogCancel" type="button" class="ghost">Cancel</button>
+        <button type="submit" data-t="saveInventory"></button>
+      </div>
+    </form>
+  </section>
+</div>
+<div id="inventoryDialog" class="inventory-dialog-backdrop" role="presentation">
+  <section class="inventory-dialog" role="dialog" aria-modal="true" aria-labelledby="inventoryDialogTitle">
+    <div class="stock-dialog-header">
+      <div><h2 id="inventoryDialogTitle" data-t="addInventoryMedication"></h2><p id="inventoryDialogSubtitle"></p></div>
+      <button id="inventoryDialogClose" class="stock-dialog-close" type="button" aria-label="Close">×</button>
+    </div>
+    <form id="inventoryEditForm">
+      <input id="inventoryEditId" type="hidden">
+      <label class="stock-dialog-field" for="inventoryEditName"><span data-t="medicineName"></span>
+        <input id="inventoryEditName" maxlength="70" required>
+      </label>
+      <label class="stock-dialog-field" for="inventoryEditUnit"><span data-t="inventoryUnit"></span>
+        <select id="inventoryEditUnit">
+          <option value="tablets" data-t="unitTablets"></option>
+          <option value="capsules" data-t="unitCapsules"></option>
+          <option value="doses" data-t="unitDoses"></option>
+          <option value="ml" data-t="unitMl"></option>
+          <option value="drops" data-t="unitDrops"></option>
+          <option value="sachets" data-t="unitSachets"></option>
+          <option value="packs" data-t="unitPacks"></option>
+          <option value="units" data-t="unitUnits"></option>
+          <option value="other" data-t="unitOther"></option>
+        </select>
+      </label>
+      <label class="stock-dialog-field" for="inventoryEditQuantity"><span data-t="inventoryQuantity"></span>
+        <input id="inventoryEditQuantity" type="number" min="0" max="1000000" step="0.001" required>
+      </label>
+      <label class="stock-dialog-field" for="inventoryEditThreshold"><span data-t="inventoryLowAt"></span>
+        <input id="inventoryEditThreshold" type="number" min="0" max="1000000" step="0.001" required>
+      </label>
+      <div class="inventory-dialog-actions">
+        <button id="inventoryDialogCancel" type="button" class="ghost" data-t="cancel"></button>
+        <button type="submit" data-t="saveStock"></button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* ---------- 1. Firebase configuration ---------- */
+const FIREBASE_CONFIG = window.MED_SYNC_FIREBASE_CONFIG || {};
+
+const LIVE = !!FIREBASE_CONFIG.databaseURL;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const POUCH = {blue:"var(--blue)", green:"var(--green)", orange:"var(--orange)", purple:"var(--purple)"};
+const SAFE_KEY = /^[A-Za-z0-9_-]{1,64}$/;
+const finiteTime = ts => Number.isFinite(Number(ts)) && Number(ts) > 0 ? Number(ts) : null;
+const safeKey = k => typeof k === "string" && SAFE_KEY.test(k);
+const validDoseTime = value => typeof value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+function formatDoseTime(value){
+  if (!validDoseTime(value)) return value || "—";
+  const [hour,minute] = value.split(":").map(Number);
+  return (hour % 12 || 12)+":"+String(minute).padStart(2,"0")+" "+(hour < 12 ? "AM" : "PM");
+}
+function parseDoseTime(value){
+  const match = typeof value === "string" && value.trim().match(/^(1[0-2]|[1-9]):([0-5]\d)\s*(AM|PM)$/i);
+  if (!match) return null;
+  const hour12 = Number(match[1]) % 12;
+  const hour24 = hour12+(match[3].toUpperCase() === "PM" ? 12 : 0);
+  return String(hour24).padStart(2,"0")+":"+match[2];
+}
+const normalizeStock = (value, capacity = 100) => {
+  if (value === null || value === undefined || value === "") return null;
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 0 && n <= capacity ? n : null;
+};
+const normalizeCopyQuantity = value => {
+  if (value === null || value === undefined || value === "") return null;
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 0 && n <= 1000000 ? Math.round(n*1000)/1000 : null;
+};
+const normalizeSchedule = value => {
+  const raw = Array.isArray(value) ? value : Object.values(value || {});
+  const values = [...new Set(raw.filter(x => typeof x === "string").map(x => x.trim()).filter(x =>
+    /^([01]\d|2[0-3]):[0-5]\d$/.test(x)))];
+  values.sort();
+  return values;
+};
+const POUCH_COLORS = ["blue","green","orange","purple"];
+const DATABASE_POUCH_COLORS = ["blue","green","orange","purple"];
+const MAX_MEDICATIONS_PER_POUCH = 20;
+const MAX_QUANTITY_PER_POUCH = 1000000;
+const INVENTORY_UNITS = ["tablets","capsules","doses","ml","drops","sachets","packs","units","other"];
+
+/* ---------- 2. Languages (interface follows /config/language, so the device can match) ---------- */
+const T = {
+ en:{title:"MED-SYNC",sub:"Live monitor for the medicine dispenser",online:"Device online",offline:"Device offline",seen:"Last seen",
+  alertsT:"Needs attention",none:"Nothing needs attention",dismiss:"Dismiss",comps:"Compartments",drawer:"Drawer",open:"Open",closed:"Closed",unknown:"Unknown",
+  stock:"Stock",left:"left",next:"Next dose",last:"Last opened",never:"Never",sched:"Dose times (12-hour, for example 8:00 AM)",save:"Save",
+  setStock:"Update stock count",sensors:"Presence sensors",pir:"Motion (PIR)",cam:"Person (camera)",detected:"Detected",clear:"Clear",notReported:"Not reported",
+  hour:"in the last hour",events:"Activity log",all:"All",access:"Access",warn:"Alerts",
+  empty:"No activity yet. Events appear here as the device reports them.",enable:"Turn on alerts",enabled:"Alerts on",lang:"Language",
+  patientMode:"Patient view",guardianMode:"Guardian view",signin:"Sign in",signOut:"Sign out",patientTitle:"Your medicine, made simple",patientIntro:"Check what is coming up and see your daily medicine plan.",
+  todayPlan:"Today's medicine plan",yourNextDose:"Your next dose",noSchedule:"No medicine times are set yet.",tomorrow:"Tomorrow",
+  demo:"Showing demo data. Add your Firebase settings in this file to go live.",bad:"Use times like 8:00 AM or 8:00 PM",pouch:"Pouch",
+  scheduled_access:"Scheduled access",unexpected_access:"Unexpected access",missed_dose:"Missed dose",dose_taken:"Dose taken",pouch_removed:"Pouch removed",
+  reminder:"Reminder sent",motion:"Motion seen",human:"Person seen",low_stock:"Low stock",low_pouch_stock:"Low pouch stock",low_medication_stock:"Low medication stock",restock:"Restocked"},
+ ne:{title:"MED-SYNC",sub:"औषधि बक्सको प्रत्यक्ष अनुगमन",online:"उपकरण अनलाइन",offline:"उपकरण अफलाइन",seen:"पछिल्लो पटक देखिएको",
+  alertsT:"ध्यान दिनुपर्ने",none:"ध्यान दिनुपर्ने केही छैन",dismiss:"हटाउनुहोस्",comps:"खण्डहरू",drawer:"दराज",open:"खुला",closed:"बन्द",
+  stock:"भण्डार",left:"बाँकी",next:"अर्को मात्रा",last:"पछिल्लो पटक खोलिएको",never:"कहिल्यै होइन",sched:"औषधि खाने समय (१२-घण्टे, जस्तै 8:00 AM)",save:"सुरक्षित गर्नुहोस्",
+  setStock:"भण्डार संख्या अद्यावधिक गर्नुहोस्",sensors:"उपस्थिति सेन्सर",pir:"गति (PIR)",cam:"व्यक्ति (क्यामेरा)",detected:"देखियो",clear:"केही छैन",
+  hour:"गत एक घण्टामा",events:"गतिविधि लग",all:"सबै",access:"पहुँच",warn:"सूचना",
+  empty:"अहिलेसम्म कुनै गतिविधि छैन।",enable:"सूचना खोल्नुहोस्",enabled:"सूचना चालु",lang:"भाषा",
+  patientMode:"बिरामी दृश्य",guardianMode:"अभिभावक दृश्य",signin:"लगइन",patientTitle:"तपाईंको औषधि, सजिलो तरिकाले",patientIntro:"आगामी मात्रा र आजको औषधि तालिका हेर्नुहोस्।",
+  todayPlan:"आजको औषधि तालिका",yourNextDose:"तपाईंको अर्को मात्रा",noSchedule:"औषधि खाने समय तय गरिएको छैन।",tomorrow:"भोलि",
+  demo:"डेमो डाटा देखाइँदैछ। प्रत्यक्ष गर्न यो फाइलमा Firebase सेटिङ राख्नुहोस्।",bad:"8:00 AM वा 8:00 PM जस्तै समय प्रयोग गर्नुहोस्",pouch:"थैली",
+  scheduled_access:"तोकिएको समयमा खोलियो",unexpected_access:"अनपेक्षित रूपमा खोलियो",missed_dose:"मात्रा छुट्यो",dose_taken:"मात्रा लिइयो",pouch_removed:"थैली हटाइयो",
+  reminder:"सम्झना पठाइयो",motion:"गति देखियो",human:"मानिस देखियो",low_stock:"भण्डार कम",low_pouch_stock:"थैली मौज्दात कम",low_medication_stock:"औषधि मौज्दात कम",restock:"भण्डार थपियो"},
+ hi:{title:"MED-SYNC",sub:"दवा बॉक्स की लाइव निगरानी",online:"डिवाइस ऑनलाइन",offline:"डिवाइस ऑफ़लाइन",seen:"आखिरी बार देखा गया",
+  alertsT:"ध्यान देने योग्य",none:"ध्यान देने योग्य कुछ नहीं",dismiss:"हटाएँ",comps:"खाने",drawer:"दराज़",open:"खुली",closed:"बंद",
+  stock:"स्टॉक",left:"बचा",next:"अगली खुराक",last:"आखिरी बार खुली",never:"कभी नहीं",sched:"खुराक का समय (12 घंटे, जैसे 8:00 AM)",save:"सहेजें",
+  setStock:"स्टॉक संख्या अपडेट करें",sensors:"उपस्थिति सेंसर",pir:"गति (PIR)",cam:"व्यक्ति (कैमरा)",detected:"दिखा",clear:"कुछ नहीं",
+  hour:"पिछले एक घंटे में",events:"गतिविधि लॉग",all:"सभी",access:"पहुँच",warn:"अलर्ट",
+  empty:"अभी तक कोई गतिविधि नहीं।",enable:"अलर्ट चालू करें",enabled:"अलर्ट चालू",lang:"भाषा",
+  patientMode:"मरीज़ दृश्य",guardianMode:"अभिभावक दृश्य",signin:"साइन इन",patientTitle:"आपकी दवा, आसान तरीके से",patientIntro:"आने वाली खुराक और आज की दवा का समय देखें।",
+  todayPlan:"आज की दवा का समय",yourNextDose:"आपकी अगली खुराक",noSchedule:"अभी दवा का कोई समय तय नहीं है।",tomorrow:"कल",
+  demo:"डेमो डेटा दिखाया जा रहा है। लाइव करने के लिए इस फ़ाइल में Firebase सेटिंग डालें।",bad:"8:00 AM या 8:00 PM जैसा समय डालें",pouch:"पाउच",
+  scheduled_access:"निर्धारित समय पर खुली",unexpected_access:"अनपेक्षित रूप से खुली",missed_dose:"खुराक छूटी",dose_taken:"खुराक ली गई",pouch_removed:"पाउच हटाया गया",
+  reminder:"याद दिलाया गया",motion:"हलचल दिखी",human:"व्यक्ति दिखा",low_stock:"स्टॉक कम",low_pouch_stock:"पाउच स्टॉक कम",low_medication_stock:"दवा स्टॉक कम",restock:"स्टॉक भरा गया"},
+ ta:{title:"MED-SYNC",sub:"மருந்துப் பெட்டியின் நேரடி கண்காணிப்பு",online:"சாதனம் இணைப்பில்",offline:"சாதனம் இணைப்பில் இல்லை",seen:"கடைசியாக",
+  alertsT:"கவனிக்க வேண்டியவை",none:"கவனிக்க வேண்டியது எதுவுமில்லை",dismiss:"நீக்கு",comps:"பெட்டிகள்",drawer:"இழுப்பறை",open:"திறந்துள்ளது",closed:"மூடியுள்ளது",
+  stock:"இருப்பு",left:"மீதம்",next:"அடுத்த டோஸ்",last:"கடைசியாகத் திறந்தது",never:"இல்லை",sched:"டோஸ் நேரங்கள் (12 மணி, எ.கா. 8:00 AM)",save:"சேமி",
+  setStock:"இருப்பு எண்ணிக்கையை மாற்று",sensors:"இருப்பு உணரிகள்",pir:"இயக்கம் (PIR)",cam:"நபர் (கேமரா)",detected:"தெரிந்தது",clear:"இல்லை",
+  hour:"கடந்த ஒரு மணி நேரத்தில்",events:"செயல்பாட்டுப் பதிவு",all:"அனைத்தும்",access:"அணுகல்",warn:"எச்சரிக்கை",
+  empty:"இன்னும் செயல்பாடு எதுவுமில்லை.",enable:"எச்சரிக்கைகளை இயக்கு",enabled:"எச்சரிக்கை இயக்கத்தில்",lang:"மொழி",
+  patientMode:"நோயாளர் பார்வை",guardianMode:"பாதுகாவலர் பார்வை",signin:"உள்நுழை",patientTitle:"மருந்தை எளிதாகப் பாருங்கள்",patientIntro:"அடுத்த டோஸையும் இன்றைய மருந்து அட்டவணையையும் பாருங்கள்.",
+  todayPlan:"இன்றைய மருந்து அட்டவணை",yourNextDose:"அடுத்த டோஸ்",noSchedule:"மருந்து நேரங்கள் இன்னும் அமைக்கப்படவில்லை.",tomorrow:"நாளை",
+  demo:"டெமோ தரவு காட்டப்படுகிறது. நேரலைக்கு இந்தக் கோப்பில் Firebase அமைப்புகளைச் சேர்க்கவும்.",bad:"8:00 AM அல்லது 8:00 PM போல நேரம் கொடுக்கவும்",pouch:"பை",
+  scheduled_access:"திட்டமிட்ட நேரத்தில் திறப்பு",unexpected_access:"எதிர்பாராத திறப்பு",missed_dose:"டோஸ் தவறியது",dose_taken:"டோஸ் எடுக்கப்பட்டது",pouch_removed:"பை அகற்றப்பட்டது",
+  reminder:"நினைவூட்டல் அனுப்பப்பட்டது",motion:"இயக்கம் தெரிந்தது",human:"நபர் தெரிந்தார்",low_stock:"இருப்பு குறைவு",low_pouch_stock:"பை இருப்பு குறைவு",low_medication_stock:"மருந்து இருப்பு குறைவு",restock:"இருப்பு நிரப்பப்பட்டது"}
+};
+Object.assign(T.en,{
+  cameraView:"Camera view",cameraViewHelp:"Direct browser view; video is not uploaded to Firebase.",
+  loadingTitle:"Loading your medicine plan...",
+  alertModeOn:"Alert mode is on",
+  cameraStreamUrl:"ESP32-CAM MJPEG stream URL",
+  cameraHelp:"Enter a reachable MJPEG URL (often http://<camera-ip>:81/stream). Keep camera access private; do not expose an unauthenticated stream publicly.",
+  cameraStart:"Start stream",cameraStop:"Stop stream",
+  cameraStartHint:"Enter the ESP32-CAM stream URL and press Start. Camera access stays off until you request it.",
+  cameraNotConfigured:"Camera stream not configured",cameraSaved:"Camera URL saved (stream stopped)",
+  cameraConnecting:"Connecting to camera stream…",cameraActive:"Camera stream active",
+  cameraFailed:"Could not load camera stream. Check the URL and camera availability.",
+  cameraUrlInvalid:"Enter a valid HTTP or HTTPS camera stream URL.",
+  cameraStorageError:"Could not save the camera URL in this browser.",
+});
+Object.assign(T.en,{
+  slot:"Slot",pouches:"Medication pouches and dose slots",medicine:"Medication",doseTime:"Dose time",pouchColor:"Pouch color",
+  readMore:"Read more",showLess:"Show less",medicationStockButton:"Medication stock",
+  medicationStockTitle:"Medication stock",medicationStockIntro:"Manage each medicine's shared inventory. Pouch consumption subtracts the configured amount from each listed medicine.",
+  inventoryUnit:"Stock unit",inventoryQuantity:"Remaining stock",inventoryLowAt:"Low-stock alert at",
+  inventoryLow:"Low stock",inventoryAvailable:"Stock available",inventoryNoItems:"No medication stock yet. Add a medicine to start tracking it.",
+  addInventoryMedication:"Add medication",editInventoryMedication:"Manage medication stock",saveInventory:"Save medication stock",
+  inventoryDialogHelp:"Set the shared remaining stock and alert threshold for this medicine.",inventorySaved:"Medication stock saved.",
+  cancel:"Cancel",
+  quantityPerPouch:"Units per pouch",medicationsInPouch:"Medicines in this slot",
+  dosePerPouchShort:"unit/pouch",dosesPerPouchShort:"units/pouch",
+  addMedication:"Add another medicine",removeMedication:"Remove medicine",
+  medicationDoseHelp:"Add each medicine and how many stock units are inside one pouch. A confirmed access consumes one pouch and subtracts each amount.",
+  inventoryUnitHelp:"The same medicine uses one shared stock total and alert threshold across every slot.",
+  unitTablets:"Tablets",unitCapsules:"Capsules",unitDoses:"Doses",unitMl:"Milliliters (ml)",
+  unitDrops:"Drops",unitSachets:"Sachets",unitPacks:"Packs",unitUnits:"Units",unitOther:"Other",
+  pouchRemovalDetails:"One pouch consumed",doseConsumed:"unit consumed",dosesConsumed:"units consumed",
+  removeOnePouch:"Mark pouch consumed",confirmPouchRemoval:"Mark this pouch as consumed? The listed amounts will be deducted from each medicine's shared stock.",
+  pouchRemovalSaved:"Pouch consumption recorded.",
+  remainingDoses:"Pouches remaining",capacityDoses:"Pouch capacity",pouchCapacity:"Pouch capacity",
+  pouchesRemaining:"Pouches remaining",lowStockAt:"Low-pouch alert at",doses:"doses",pouchesUnit:"pouches",
+  stockSummary:"Pouches remaining",stockHelp:"View and manage the four medication slots in each compartment.",
+  stockShared:"Pouch count, capacity, alert threshold, and color are shared across this compartment's schedules.",
+  lowStockThresholdGeneric:"Low-pouch alert at",
+  redColor:"Red",blueColor:"Blue",greenColor:"Green",saveSlot:"Save pouch",
+  orangeColor:"Orange",purpleColor:"Purple",pinkColor:"Pink",quantityOnHand:"Pouches remaining",
+  editStock:"Edit stock",editMedicineStock:"Edit medicine stock",saveStock:"Save stock",
+  medicineName:"Medicine name",unitLabel:"Unit",lowStockThreshold:"Low-pouch alert at",
+  compartment_closed:"Compartment closed",human_cleared:"Person no longer detected",alarm_started:"Alarm started",alarm_acknowledged:"Alarm acknowledged",
+  morningCompartment:"MORNING",afternoonCompartment:"AFTERNOON",eveningCompartment:"EVENING",
+  noMedication:"Not set",
+  slotSaveError:"Enter a medication, valid time, and whole-number stock values within capacity."
+});
+Object.assign(T.ne,{
+  slot:"खण्ड",pouches:"औषधिका थैली र मात्रा समय",medicine:"औषधि",doseTime:"मात्रा समय",pouchColor:"थैलीको रङ",
+  readMore:"थप हेर्नुहोस्",showLess:"कम देखाउनुहोस्",medicationStockButton:"औषधि मौज्दात",
+  medicationStockTitle:"औषधि मौज्दात",medicationStockIntro:"अनुमानित मात्रा = हालको थैली संख्या × प्रति थैली मात्रा। प्रत्यक्ष मोडमा थैली संख्या सबै समयका लागि साझा हुन्छ।",
+  estimatedDosesRemaining:"अनुमानित बाँकी मात्रा",pouchesRemainingLabel:"बाँकी थैली",
+  recentPouchRemovals:"हालै हटाइएका थैली",noMedicationStock:"अहिलेसम्म औषधि छैन। मौज्दात हेर्न स्लटमा औषधि थप्नुहोस्।",
+  noPouchRemovals:"पुष्टि भएको थैली हटाउने घटना आएको छैन।",pouchRemovalDetails:"एउटा थैली हटाइयो",doseConsumed:"मात्रा खपत",dosesConsumed:"मात्रा खपत",
+  removeOnePouch:"एउटा थैली हटाउनुहोस्",confirmPouchRemoval:"एउटा थैली हटाउने? सूचीका सबै औषधिको प्रति थैली मात्रा घटाइनेछ।",pouchRemovalSaved:"थैली हटाउने रेकर्ड गरियो।",
+  medicationsInPouch:"यस थैलीका औषधिहरू",dosesPerPouch:"प्रति थैली मात्रा",dosePerPouchShort:"मात्रा/थैली",dosesPerPouchShort:"मात्रा/थैली",
+  addMedication:"अर्को औषधि थप्नुहोस्",removeMedication:"औषधि हटाउनुहोस्",
+  medicationDoseHelp:"आठ वटासम्म औषधि र प्रति थैली तिनको मात्रा लेख्नुहोस्। पुष्टि भएको पहुँचमा एउटा थैली घट्छ।",
+  remainingDoses:"बाँकी थैली",capacityDoses:"थैली क्षमता",lowStockAt:"कम थैलीको सूचना",doses:"मात्रा",
+  pouchesRemaining:"बाँकी थैली",pouchCapacity:"थैली क्षमता",pouchesUnit:"थैली",
+  lowStockThreshold:"कम थैलीको सूचना",stockShared:"थैली संख्या, क्षमता, सूचना सीमा र रङ यस खण्डका सबै समयका लागि साझा हुन्छ।",
+  stockSummary:"बाँकी थैली",stockHelp:"प्रत्येक औषधि खण्डका चार थैली व्यवस्थापन गर्नुहोस्।",
+  redColor:"रातो",blueColor:"नीलो",greenColor:"हरियो",saveSlot:"थैली सुरक्षित गर्नुहोस्",
+  morningCompartment:"बिहान",afternoonCompartment:"दिउँसो",eveningCompartment:"बेलुका",
+  noMedication:"तोकिएको छैन",
+  slotSaveError:"औषधि, सही समय र क्षमताभित्रका पूर्णाङ्क मौज्दातहरू लेख्नुहोस्।"
+});
+Object.assign(T.hi,{
+  slot:"स्लॉट",pouches:"दवा पाउच और खुराक समय",medicine:"दवा",doseTime:"खुराक का समय",pouchColor:"पाउच का रंग",
+  readMore:"और देखें",showLess:"कम दिखाएँ",medicationStockButton:"दवा स्टॉक",
+  medicationStockTitle:"दवा स्टॉक",medicationStockIntro:"अनुमानित खुराकें = मौजूदा पाउच संख्या × प्रति पाउच खुराकें। लाइव मोड में पाउच संख्या सभी स्लॉट में साझा है।",
+  estimatedDosesRemaining:"अनुमानित बाकी खुराकें",pouchesRemainingLabel:"बाकी पाउच",
+  recentPouchRemovals:"हाल ही में हटाए गए पाउच",noMedicationStock:"अभी दवाएँ नहीं हैं। स्टॉक देखने के लिए स्लॉट में दवाएँ जोड़ें।",
+  noPouchRemovals:"पुष्टि की गई पाउच हटाने की घटना नहीं मिली।",pouchRemovalDetails:"एक पाउच हटाया गया",doseConsumed:"खुराक उपयोग हुई",dosesConsumed:"खुराकें उपयोग हुईं",
+  removeOnePouch:"एक पाउच हटाएँ",confirmPouchRemoval:"एक पाउच हटाएँ? सूची की सभी दवाओं की प्रति पाउच खुराकें घटेंगी।",pouchRemovalSaved:"पाउच हटाने का रिकॉर्ड सहेजा गया।",
+  medicationsInPouch:"इस स्लॉट की दवाएँ",dosesPerPouch:"प्रति पाउच खुराकें",dosePerPouchShort:"खुराक/पाउच",dosesPerPouchShort:"खुराक/पाउच",
+  addMedication:"एक और दवा जोड़ें",removeMedication:"दवा हटाएँ",
+  medicationDoseHelp:"आठ तक दवाएँ और प्रति पाउच उनकी खुराक संख्या दर्ज करें। पुष्टि की गई पहुँच पर एक पाउच घटेगा।",
+  remainingDoses:"बाकी पाउच",capacityDoses:"पाउच क्षमता",lowStockAt:"कम पाउच की चेतावनी",doses:"खुराकें",
+  pouchesRemaining:"बाकी पाउच",pouchCapacity:"पाउच क्षमता",pouchesUnit:"पाउच",
+  lowStockThreshold:"कम पाउच की चेतावनी",stockShared:"पाउच की संख्या, क्षमता, चेतावनी सीमा और रंग इस खाने के सभी स्लॉट में साझा हैं।",
+  stockSummary:"बाकी पाउच",stockHelp:"हर दवा खाने के चार पाउच स्लॉट प्रबंधित करें।",
+  redColor:"लाल",blueColor:"नीला",greenColor:"हरा",saveSlot:"पाउच सहेजें",
+  morningCompartment:"सुबह",afternoonCompartment:"दोपहर",eveningCompartment:"शाम",
+  noMedication:"सेट नहीं",
+  slotSaveError:"दवा, सही समय और क्षमता के भीतर पूर्णांक स्टॉक मान दर्ज करें।"
+});
+Object.assign(T.ta,{
+  slot:"இடம்",pouches:"மருந்துப் பைகள் மற்றும் டோஸ் நேரங்கள்",medicine:"மருந்து",doseTime:"டோஸ் நேரம்",pouchColor:"பையின் நிறம்",
+  readMore:"மேலும் படிக்க",showLess:"குறைவாகக் காட்டு",medicationStockButton:"மருந்து இருப்பு",
+  medicationStockTitle:"மருந்து இருப்பு",medicationStockIntro:"மதிப்பிடப்பட்ட டோஸ்கள் = தற்போதைய பை எண்ணிக்கை × ஒரு பைக்கான டோஸ்கள். நேரலை முறையில் பை எண்ணிக்கை எல்லா இடங்களுக்கும் பொதுவானது.",
+  estimatedDosesRemaining:"மதிப்பிடப்பட்ட மீதமுள்ள டோஸ்கள்",pouchesRemainingLabel:"மீதமுள்ள பைகள்",
+  recentPouchRemovals:"சமீபத்திய பை அகற்றல்கள்",noMedicationStock:"மருந்துகள் இல்லை. இருப்பைக் காண இடத்தில் மருந்துகளைச் சேர்க்கவும்.",
+  noPouchRemovals:"உறுதிப்படுத்திய பை அகற்றல் எதுவும் பதிவாகவில்லை.",pouchRemovalDetails:"ஒரு பை அகற்றப்பட்டது",doseConsumed:"டோஸ் பயன்படுத்தப்பட்டது",dosesConsumed:"டோஸ்கள் பயன்படுத்தப்பட்டன",
+  removeOnePouch:"ஒரு பையை அகற்று",confirmPouchRemoval:"ஒரு பையை அகற்றவா? பட்டியலிலுள்ள எல்லா மருந்துகளின் பை-ஒன்றுக்கான டோஸ்களும் குறையும்.",pouchRemovalSaved:"பை அகற்றல் பதிவு செய்யப்பட்டது.",
+  medicationsInPouch:"இந்த இடத்திலுள்ள மருந்துகள்",dosesPerPouch:"ஒரு பைக்கான டோஸ்கள்",dosePerPouchShort:"டோஸ்/பை",dosesPerPouchShort:"டோஸ்/பை",
+  addMedication:"மற்றொரு மருந்தைச் சேர்",removeMedication:"மருந்தை நீக்கு",
+  medicationDoseHelp:"எட்டு மருந்துகள் வரை அவற்றின் ஒரு பைக்கான டோஸ் எண்ணிக்கையையும் உள்ளிடவும். உறுதிப்படுத்திய அணுகலில் ஒரு பை குறையும்.",
+  remainingDoses:"மீதமுள்ள பைகள்",capacityDoses:"பை கொள்ளளவு",lowStockAt:"குறைந்த பை எச்சரிக்கை",doses:"டோஸ்கள்",
+  pouchesRemaining:"மீதமுள்ள பைகள்",pouchCapacity:"பை கொள்ளளவு",pouchesUnit:"பைகள்",
+  lowStockThreshold:"குறைந்த பை எச்சரிக்கை",stockShared:"பை எண்ணிக்கை, கொள்ளளவு, எச்சரிக்கை வரம்பு மற்றும் நிறம் இந்தப் பெட்டியின் எல்லா நேரங்களுக்கும் பொதுவானவை.",
+  stockSummary:"மீதமுள்ள பைகள்",stockHelp:"ஒவ்வொரு மருந்துப் பெட்டியிலும் உள்ள நான்கு பை இடங்களை நிர்வகிக்கவும்.",
+  redColor:"சிவப்பு",blueColor:"நீலம்",greenColor:"பச்சை",saveSlot:"பையைச் சேமி",
+  morningCompartment:"காலை",afternoonCompartment:"மதியம்",eveningCompartment:"மாலை",
+  noMedication:"அமைக்கப்படவில்லை",
+  slotSaveError:"மருந்து, சரியான நேரம் மற்றும் கொள்ளளவுக்குள் முழு எண் இருப்பை உள்ளிடவும்."
+});
+Object.assign(T.en,{
+  dailyReports:"Daily slot reports",reportTitle:"Daily slot reports",
+  reportIntro:"Choose a date, compartment, and dose slots to review the recorded daily activity.",
+  closeReport:"Close",reportDate:"Report date",reportCompartment:"Compartment",allCompartments:"All compartments",
+  chooseSlots:"Choose slots to include",selectAll:"Select all",clearAll:"Clear all",reportSummary:"Daily summary",
+  reportSlotsCount:"Selected slots",reportEventsCount:"Recorded events",reportTaken:"Doses taken",
+  reportMissed:"Missed doses",reportStock:"Current stock",reportActivity:"Medication activity",
+  reportNoActivity:"No medication activity recorded for this slot on this day.",
+  reportNoSelection:"Select at least one slot to view its report.",
+  reportNoSlots:"No medication slots are configured.",
+  reportNoActivityAny:"No medication activity found for the selected slots and date.",
+  reportUnassigned:"Compartment activity (slot not identified)"
+});
+Object.assign(T.ne,{
+  dailyReports:"दैनिक मात्रा विवरण",reportTitle:"दैनिक मात्रा विवरण",
+  reportIntro:"रेकर्ड गरिएको दैनिक गतिविधि हेर्न मिति, खण्ड र मात्रा समय छान्नुहोस्।",
+  closeReport:"बन्द गर्नुहोस्",reportDate:"विवरण मिति",reportCompartment:"औषधि खण्ड",allCompartments:"सबै खण्ड",
+  chooseSlots:"समावेश गर्ने मात्रा समय छान्नुहोस्",selectAll:"सबै छान्नुहोस्",clearAll:"सबै हटाउनुहोस्",reportSummary:"दैनिक सारांश",
+  reportSlotsCount:"छानिएका थैली",reportEventsCount:"रेकर्ड गरिएका गतिविधि",reportTaken:"लिइएका मात्रा",
+  reportMissed:"छुटेका मात्रा",reportStock:"हालको मौज्दात",reportActivity:"औषधि गतिविधि",
+  reportNoActivity:"यो दिन यस थैलीका लागि कुनै औषधि गतिविधि रेकर्ड छैन।",
+  reportNoSelection:"विवरण हेर्न कम्तीमा एउटा मात्रा समय छान्नुहोस्।",
+  reportNoSlots:"औषधिका मात्रा समय कन्फिगर गरिएको छैन।",
+  reportNoActivityAny:"छानिएका थैली र मितिका लागि कुनै औषधि गतिविधि भेटिएन।",
+  reportUnassigned:"खण्डका गतिविधि (थैली पहिचान भएन)"
+});
+Object.assign(T.hi,{
+  dailyReports:"दैनिक खुराक रिपोर्ट",reportTitle:"दैनिक खुराक रिपोर्ट",
+  reportIntro:"रिकॉर्ड की गई दैनिक गतिविधि देखने के लिए तारीख, खाना और खुराक स्लॉट चुनें।",
+  closeReport:"बंद करें",reportDate:"रिपोर्ट की तारीख",reportCompartment:"दवा का खाना",allCompartments:"सभी खाने",
+  chooseSlots:"शामिल करने के लिए स्लॉट चुनें",selectAll:"सभी चुनें",clearAll:"सभी हटाएँ",reportSummary:"दैनिक सारांश",
+  reportSlotsCount:"चुने गए स्लॉट",reportEventsCount:"रिकॉर्ड की गई गतिविधियाँ",reportTaken:"ली गई खुराकें",
+  reportMissed:"छूटी हुई खुराकें",reportStock:"मौजूदा स्टॉक",reportActivity:"दवा गतिविधि",
+  reportNoActivity:"इस दिन इस पाउच के लिए कोई दवा गतिविधि रिकॉर्ड नहीं हुई।",
+  reportNoSelection:"रिपोर्ट देखने के लिए कम से कम एक स्लॉट चुनें।",
+  reportNoSlots:"दवा के स्लॉट कॉन्फ़िगर नहीं हैं।",
+  reportNoActivityAny:"चुने गए स्लॉट और तारीख के लिए कोई दवा गतिविधि नहीं मिली।",
+  reportUnassigned:"खाने की गतिविधि (स्लॉट की पहचान नहीं हुई)"
+});
+Object.assign(T.ta,{
+  dailyReports:"தினசரி டோஸ் அறிக்கைகள்",reportTitle:"தினசரி டோஸ் அறிக்கைகள்",
+  reportIntro:"பதிவான தினசரி செயல்பாட்டைப் பார்க்க தேதி, பெட்டி மற்றும் டோஸ் இடங்களைத் தேர்ந்தெடுக்கவும்.",
+  closeReport:"மூடு",reportDate:"அறிக்கை தேதி",reportCompartment:"மருந்துப் பெட்டி",allCompartments:"அனைத்து பெட்டிகளும்",
+  chooseSlots:"சேர்க்க வேண்டிய இடங்களைத் தேர்ந்தெடுக்கவும்",selectAll:"அனைத்தையும் தேர்ந்தெடு",clearAll:"அனைத்தையும் நீக்கு",reportSummary:"தினசரி சுருக்கம்",
+  reportSlotsCount:"தேர்ந்தெடுத்த இடங்கள்",reportEventsCount:"பதிவான நிகழ்வுகள்",reportTaken:"எடுத்த டோஸ்கள்",
+  reportMissed:"தவறிய டோஸ்கள்",reportStock:"தற்போதைய இருப்பு",reportActivity:"மருந்துச் செயல்பாடு",
+  reportNoActivity:"இந்த நாளில் இந்தப் பைக்கான மருந்துச் செயல்பாடு பதிவாகவில்லை.",
+  reportNoSelection:"அறிக்கையைப் பார்க்க குறைந்தது ஒரு இடத்தைத் தேர்ந்தெடுக்கவும்.",
+  reportNoSlots:"மருந்து இடங்கள் அமைக்கப்படவில்லை.",
+  reportNoActivityAny:"தேர்ந்தெடுத்த இடங்கள் மற்றும் தேதிக்கு மருந்துச் செயல்பாடு இல்லை.",
+  reportUnassigned:"பெட்டிச் செயல்பாடு (இடம் அடையாளம் காணப்படவில்லை)"
+});
+let lang = "en", filter = "all", patientMode = false, reportCompartmentInitialized = false;
+let visibleLogCount = 5;
+const t = k => (T[lang] && T[lang][k]) || T.en[k] || k;
+
+/* ---------- 3. State + data layer ---------- */
+let S = {device:{}, compartments:{}, sensors:{}, medicationInventory:{version:0,createdAtMs:0,medications:[],processedEventIds:{}}, config:{language:"en"}, events:[]};
+const dismissed = new Set();
+let alertsOn = false, audio = null, write, update, firebaseConnected = null, liveDatabase = null;
+let liveDataReady = false;
+const liveProject = LIVE && FIREBASE_CONFIG.projectId === "med-sync-5ae95";
+let authRole = "guardian";
+let writeStatusTimer;
+let alertNoticeTimer, alertNoticeHideTimer;
+
+function setWriteStatus(message, kind = ""){
+  const el = $("#writeStatus");
+  el.textContent = message;
+  el.className = "write-status"+(kind ? " "+kind : "");
+  clearTimeout(writeStatusTimer);
+  if (message && kind !== "error") writeStatusTimer = setTimeout(() => { el.textContent = ""; el.className = "write-status"; }, 5000);
+}
+
+function setPath(path, val){            // demo-mode writer
+  const p = path.split("/"); let o = S;
+  p.slice(0,-1).forEach(k => o = (o[k] = o[k] || {}));
+  o[p[p.length-1]] = val; render();
+}
+
+function inventoryNameKey(name){
+  return String(name || "").trim().toLocaleLowerCase("en-US");
+}
+function normalizeInventoryQuantity(value){
+  const quantity = Number(value);
+  return Number.isFinite(quantity) && quantity >= 0 && quantity <= 1000000 ?
+    Math.round(quantity*1000)/1000 : null;
+}
+function normalizeMedicationInventory(value){
+  if (value == null) return {version:0,createdAtMs:0,medications:[],processedEventIds:{}};
+  if (!value || typeof value !== "object" || !Number.isInteger(value.version) || value.version < 0 ||
+      !Array.isArray(value.medications)) throw new Error("Stored medication inventory is malformed.");
+  const createdAtMs = Number.isSafeInteger(value.createdAtMs) && value.createdAtMs >= 0 ? value.createdAtMs : 0;
+  const names = new Set(), ids = new Set();
+  const medications = value.medications.map((item,index) => {
+    if (!item || typeof item !== "object" || typeof item.name !== "string" ||
+        !item.name.trim() || item.name.trim().length > 70)
+      throw new Error("Stored medication inventory contains an invalid name.");
+    const name = item.name.trim(), key = inventoryNameKey(name);
+    if (names.has(key)) throw new Error("Stored medication inventory contains duplicate medicine names.");
+    names.add(key);
+    const id = typeof item.id === "string" && SAFE_KEY.test(item.id) ? item.id : "legacy_med_"+(index+1);
+    if (ids.has(id)) throw new Error("Stored medication inventory contains duplicate ids.");
+    ids.add(id);
+    const quantity = normalizeInventoryQuantity(item.quantity);
+    const lowStockThreshold = normalizeInventoryQuantity(item.lowStockThreshold);
+    if (quantity === null || lowStockThreshold === null || !INVENTORY_UNITS.includes(item.unit))
+      throw new Error("Stored medication inventory contains invalid stock values.");
+    return {id,name,unit:item.unit,quantity,lowStockThreshold};
+  });
+  const processedEventIds = value.processedEventIds && typeof value.processedEventIds === "object" &&
+    !Array.isArray(value.processedEventIds) ? value.processedEventIds : {};
+  return {version:value.version,createdAtMs,medications,processedEventIds};
+}
+
+function updateLiveState(data){
+  const schedules = data.schedules && Array.isArray(data.schedules.schedules) ? data.schedules.schedules : [];
+  const stockState = data.stock && Array.isArray(data.stock.compartments) ? data.stock.compartments : [];
+  const status = data.deviceStatus && typeof data.deviceStatus === "object" ? data.deviceStatus : {};
+  const doorStates = new Map((Array.isArray(status.compartments) ? status.compartments : [])
+    .filter(item => item && [1,2,3].includes(Number(item.compartment)))
+    .map(item => [Number(item.compartment), item.doorOpen === true]));
+  const stockByCompartment = new Map(stockState.filter(item => item && [1,2,3].includes(Number(item.compartment)))
+    .map(item => [Number(item.compartment), item]));
+  const schedulesByCompartment = new Map([[1,[]],[2,[]],[3,[]]]);
+
+  schedules.forEach(item => {
+    if (!item || ![1,2,3].includes(Number(item.compartment)) || !validDoseTime(item.time)) return;
+    schedulesByCompartment.get(Number(item.compartment)).push(item);
+  });
+  schedulesByCompartment.forEach(items => items.sort((a,b) => String(a.time).localeCompare(String(b.time))));
+
+  const compartments = {};
+  [1,2,3].forEach(number => {
+    const key = "c"+number;
+    const stock = stockByCompartment.get(number) || {};
+    const stockQuantity = normalizeStock(stock.quantity,1000000) ?? 0;
+    const pouchCapacity = normalizeStock(stock.pouchCapacity,1000000) ?? Math.max(stockQuantity,30);
+    const scheduled = schedulesByCompartment.get(number);
+    const displaySchedules = scheduled.slice(0,4);
+    if (!displaySchedules.length && stock.medicineName) {
+      displaySchedules.push({
+        id:"stock-"+number,name:stock.medicineName,
+        medications:[{name:stock.medicineName,quantityPerPouch:1}],
+        time:"",enabled:false,days:[0,1,2,3,4,5,6],compartment:number
+      });
+    }
+    const slots = {};
+    displaySchedules.forEach((schedule,index) => {
+      const medications = normalizeMedicationList(
+        schedule.medications,
+        typeof schedule.name === "string" && schedule.name ? schedule.name : stock.medicineName
+      );
+      slots["slot"+(index+1)] = {
+        scheduleId:typeof schedule.id === "string" ? schedule.id : "",
+        days:Array.isArray(schedule.days) ? schedule.days : [0,1,2,3,4,5,6],
+        medicine:medications[0] ? medications[0].name : "",
+        medications,
+        time:validDoseTime(schedule.time) ? schedule.time : "",
+        pouch:DATABASE_POUCH_COLORS.includes(stock.color) ? stock.color : DATABASE_POUCH_COLORS[number-1],
+        stock:stockQuantity,
+        capacity:pouchCapacity,
+        lowStockAt:normalizeStock(stock.lowStockThreshold,1000000) ?? 0,
+        unit:"pouches",
+        enabled:schedule.enabled !== false && validDoseTime(schedule.time)
+      };
+    });
+    while (Object.keys(slots).length < 4) {
+      const index = Object.keys(slots).length+1;
+      slots["slot"+index] = {
+        scheduleId:"",days:[0,1,2,3,4,5,6],medicine:"",time:"",
+        pouch:DATABASE_POUCH_COLORS[number-1],stock:stockQuantity,
+        capacity:pouchCapacity,lowStockAt:normalizeStock(stock.lowStockThreshold,1000000) ?? 0,
+        unit:"pouches",enabled:false
+      };
+    }
+    const lastOpen = Object.values(data.events || {}).filter(event =>
+      event && event.type === "compartment_opened" && Number(event.compartment) === number)
+      .reduce((latest,event) => Math.max(latest,Number(event.receivedAtMs)||0),0);
+    compartments[key] = {
+      name:typeof stock.medicineName === "string" && stock.medicineName ? stock.medicineName : "Compartment "+number,
+      drawer:doorStates.has(number) ? (doorStates.get(number) ? "open" : "closed") : "unknown",
+      stockQuantity:stockQuantity,
+      stockUnit:"pouches",
+      pouchCapacity:pouchCapacity,
+      lowStockAt:normalizeStock(stock.lowStockThreshold,1000000) ?? 0,
+      unitsPerAccess:1,
+      lastOpened:lastOpen || null,
+      slots
+    };
+  });
+
+  const rawEvents = data.events && typeof data.events === "object" && !Array.isArray(data.events) ? data.events : {};
+  const typeMap = {
+    compartment_opened:event => event.expectedAccess === true ? "scheduled_access" : "unexpected_access",
+    compartment_closed:() => "compartment_closed",
+    dose_accessed:() => "dose_taken",
+    pouch_removed:() => "pouch_removed",
+    missed_dose:() => "missed_dose",
+    human_detected:() => "human",
+    human_cleared:() => "human_cleared",
+    alarm_started:() => "alarm_started",
+    alarm_acknowledged:() => "alarm_acknowledged"
+  };
+  const events = Object.entries(rawEvents).map(([id,event]) => {
+    if (!event || typeof event !== "object") return null;
+    const ts = finiteTime(event.receivedAtMs);
+    const mapType = typeMap[event.type];
+    if (!ts || !mapType) return null;
+    const compartmentNumber = Number(event.compartment);
+    const compartment = [1,2,3].includes(compartmentNumber) ? "c"+compartmentNumber : "";
+    const related = compartment ? schedulesByCompartment.get(compartmentNumber) : [];
+    const scheduleIndex = typeof event.scheduleId === "string" ? related.findIndex(item => item.id === event.scheduleId) : -1;
+    const explicitSlot = /^slot[1-4]$/.test(event.slot || "") ? event.slot : "";
+    return {
+      id:String(event.eventId || id),ts,type:mapType(event),
+      compartment,scheduleId:event.scheduleId || "",
+      slot:explicitSlot || (scheduleIndex >= 0 && scheduleIndex < 4 ? "slot"+(scheduleIndex+1) : ""),
+      medicationConsumption:Array.isArray(event.medicationConsumption) ? event.medicationConsumption : null
+    };
+  }).filter(Boolean).sort((a,b) => a.ts-b.ts).slice(-150);
+
+  S.device = {
+    lastSeen:finiteTime(status.lastSeenMs),
+    wifiRssi:Number.isFinite(Number(status.rssiDbm)) ? Number(status.rssiDbm) : null,
+    wifiConnected:status.wifiConnected === true,
+    rtcAvailable:status.rtcAvailable === true,
+    batteryPercent:status.batteryPercent
+  };
+  S.compartments = compartments;
+  S.sensors = {
+    pir:{motion:typeof status.motionDetected === "boolean" ? status.motionDetected : null},
+    camera:{humanDetected:typeof status.humanPresent === "boolean" ? status.humanPresent : null}
+  };
+  S.events = events;
+  S.medicationInventory = normalizeMedicationInventory(data.medicationInventory);
+  if (liveDataReady) processUnappliedMedicationEvents(rawEvents,schedules);
+  render();
+}
+
+if (LIVE) {
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const db = firebase.database();
+  liveDatabase = db;
+  const auth = firebase.auth();
+  $("#signOut").onclick = () => auth.signOut()
+    .then(() => window.location.replace("MED-SYNC-login.html"))
+    .catch(error => setWriteStatus("Could not sign out: "+error.message, "error"));
+  auth.onAuthStateChanged(async user => {
+    if (!user) {
+      window.location.replace("MED-SYNC-login.html");
+      return;
+    }
+    try {
+      authRole = sessionStorage.getItem("medibox.role."+user.uid) === "patient" ? "patient" : "guardian";
+      if (!liveProject) throw new Error("This site is not configured for the connected MED-SYNC Firebase project.");
+      const userData = db.ref("medsync");
+      write = (path, val) => userData.child(path).set(val)
+        .then(() => setWriteStatus("Saved.", "success"))
+        .catch(error => setWriteStatus("Could not save: "+error.message, "error"));
+      update = (path, val) => userData.child(path).update(val)
+        .then(() => setWriteStatus("Saved.", "success"))
+        .catch(error => setWriteStatus("Could not save: "+error.message, "error"));
+
+      setViewMode(authRole === "patient");
+      $("#viewMode").hidden = authRole === "patient";
+      const liveData = {schedules:null,stock:null,deviceStatus:null,events:null,medicationInventory:null};
+      const loaded = new Set();
+      const approvalHint = " Verify this UID in Firebase Authentication, then approve it once at /medsyncAccess/"+user.uid+"/role as either \"guardian\" or \"patient\" after deploying the database rules.";
+      const onData = key => snapshot => {
+        liveData[key] = snapshot.val();
+        loaded.add(key);
+        liveDataReady = loaded.size === 5;
+        updateLiveState(liveData);
+        if (loaded.size === 5) {
+          if (Object.values(liveData).every(value => value === null)) {
+            setWriteStatus("Firebase connected, but no data exists under /medsync yet. Check the database URL and data path.", "error");
+          } else {
+            setWriteStatus("", "");
+          }
+        }
+      };
+      db.ref("medsync/schedules").on("value", onData("schedules"), error => setWriteStatus("Could not read schedules ("+error.code+"): "+error.message+approvalHint,"error"));
+      db.ref("medsync/stock").on("value", onData("stock"), error => setWriteStatus("Could not read stock ("+error.code+"): "+error.message+approvalHint,"error"));
+      db.ref("medsync/medicationInventory").on("value", onData("medicationInventory"), error => setWriteStatus("Could not read medication inventory ("+error.code+"): "+error.message+approvalHint,"error"));
+      db.ref("medsync/deviceStatus").on("value", onData("deviceStatus"), error => setWriteStatus("Could not read device status ("+error.code+"): "+error.message+approvalHint,"error"));
+      db.ref("medsync/events").orderByChild("receivedAtMs").limitToLast(150)
+        .on("value", onData("events"), error => setWriteStatus("Could not read events ("+error.code+"): "+error.message+approvalHint,"error"));
+      db.ref(".info/connected").on("value", s => { firebaseConnected = !!s.val(); render(); });
+    } catch (error) {
+      setWriteStatus("Could not load the signed-in account: "+error.message, "error");
+      try {
+        await auth.signOut();
+      } catch (signOutError) {
+        setWriteStatus("Could not clear the invalid session: "+signOutError.message, "error");
+      }
+      // "?reason=" stops the login page from bouncing the user straight back here.
+      window.location.replace("MED-SYNC-login.html?reason=session-error");
+    }
+  });
+} else {
+  write = setPath;
+  update = (path, val) => {
+    Object.entries(val).forEach(([key, child]) => setPath(path+"/"+key, child));
+  };
+  $("#demo").hidden = false;
+}
+
+/* ---------- 4. Rendering ---------- */
+const hhmm = ts => finiteTime(ts) ? new Date(ts).toLocaleTimeString(lang === "ne" ? "ne-NP" : lang === "hi" ? "hi-IN" : lang === "ta" ? "ta-IN" : "en-US", {hour:"numeric", minute:"2-digit", hour12:true}) : "-";
+const ago = ts => { if(!ts) return t("never"); const m = Math.round((Date.now()-ts)/60000);
+  return m < 1 ? "<1 min" : m < 60 ? m+" min" : m < 1440 ? Math.round(m/60)+" h" : Math.round(m/1440)+" d"; };
+function normalizeMedicationList(value, fallbackName){
+  if (Array.isArray(value)) {
+    if (!value.length) return [];
+    if (value.length <= MAX_MEDICATIONS_PER_POUCH && value.every(item =>
+      item && typeof item.name === "string" && item.name.trim() && item.name.trim().length <= 70 &&
+      Number.isFinite(Number(item.quantityPerPouch ?? item.dosesPerPouch)) &&
+      Number(item.quantityPerPouch ?? item.dosesPerPouch) > 0 &&
+      Number(item.quantityPerPouch ?? item.dosesPerPouch) <= MAX_QUANTITY_PER_POUCH))
+      return value.map(item => ({
+        name:item.name.trim(),
+        quantityPerPouch:Math.round(Number(item.quantityPerPouch ?? item.dosesPerPouch)*1000)/1000
+      }));
+  }
+  const name = typeof fallbackName === "string" ? fallbackName.trim() : "";
+  return name ? [{name,quantityPerPouch:1}] : [];
+}
+function inventoryUnitFor(medicineName, inventory = S.medicationInventory){
+  const record = normalizeMedicationInventory(inventory).medications.find(item =>
+    inventoryNameKey(item.name) === inventoryNameKey(medicineName));
+  return record ? record.unit : "tablets";
+}
+function medicationSummary(medications, inventory = S.medicationInventory){
+  return normalizeMedicationList(medications).map(item =>
+    item.name+" ("+item.quantityPerPouch+" "+inventoryUnitFor(item.name,inventory)+"/pouch)"
+  ).join(", ");
+}
+function consumedMedicationSummary(medications, inventory = S.medicationInventory){
+  return normalizeMedicationList(medications).map(item =>
+    item.name+": "+item.quantityPerPouch+" "+inventoryUnitFor(item.name,inventory)
+  ).join(", ");
+}
+const medicationEventProcessing = new Set();
+function newMedicationId(){
+  return "med_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,9);
+}
+function inventoryEntry(name,inventory = S.medicationInventory){
+  return normalizeMedicationInventory(inventory).medications.find(item =>
+    inventoryNameKey(item.name) === inventoryNameKey(name)) || null;
+}
+async function ensureMedicationRecords(medications){
+  const names = [...new Map(normalizeMedicationList(medications).map(item =>
+    [inventoryNameKey(item.name),item.name])).values()];
+  if (!names.length) return;
+  const addMissing = current => {
+    const now = Date.now();
+    const state = normalizeMedicationInventory(current);
+    if (!state.createdAtMs) state.createdAtMs = now;
+    const known = new Set(state.medications.map(item => inventoryNameKey(item.name)));
+    let changed = false;
+    names.forEach(name => {
+      const key = inventoryNameKey(name);
+      if (known.has(key)) return;
+      state.medications.push({
+        id:newMedicationId(),name,unit:"tablets",quantity:0,lowStockThreshold:5
+      });
+      known.add(key);
+      changed = true;
+    });
+    if (changed) state.version += 1;
+    return state;
+  };
+  if (!liveProject) {
+    S.medicationInventory = addMissing(S.medicationInventory);
+    return;
+  }
+  if (!liveDatabase || !firebase.auth().currentUser) throw new Error("Sign in before saving medication schedules.");
+  let inventoryError = null;
+  const result = await liveDatabase.ref("medsync/medicationInventory").transaction(current => {
+    try { return addMissing(current); }
+    catch(error) { inventoryError = error; return; }
+  });
+  if (!result.committed) throw inventoryError || new Error("Could not create medication inventory records.");
+  S.medicationInventory = normalizeMedicationInventory(result.snapshot.val());
+}
+
+async function saveMedicationInventoryRecord(record){
+  if (!record || typeof record.name !== "string" || !record.name.trim() || record.name.trim().length > 70 ||
+      !INVENTORY_UNITS.includes(record.unit) || normalizeInventoryQuantity(record.quantity) === null ||
+      normalizeInventoryQuantity(record.lowStockThreshold) === null)
+    throw new Error("Enter a medicine name, valid unit, stock amount, and low-stock threshold.");
+  const normalizedRecord = Object.assign({},record,{
+    name:record.name.trim(),
+    quantity:normalizeInventoryQuantity(record.quantity),
+    lowStockThreshold:normalizeInventoryQuantity(record.lowStockThreshold)
+  });
+  const save = current => {
+    const state = normalizeMedicationInventory(current);
+    if (!state.createdAtMs) state.createdAtMs = Date.now();
+    const existingIndex = normalizedRecord.id ?
+      state.medications.findIndex(item => item.id === normalizedRecord.id) : -1;
+    const duplicate = state.medications.find((item,index) =>
+      index !== existingIndex && inventoryNameKey(item.name) === inventoryNameKey(normalizedRecord.name));
+    if (duplicate) throw new Error("That medicine already has a shared stock record. Edit the existing medicine instead.");
+    if (existingIndex >= 0) {
+      state.medications[existingIndex] = Object.assign({},state.medications[existingIndex],normalizedRecord);
+    } else {
+      state.medications.push(Object.assign({id:newMedicationId()},normalizedRecord));
+    }
+    state.version += 1;
+    return state;
+  };
+  if (!liveProject) {
+    S.medicationInventory = save(S.medicationInventory);
+    return;
+  }
+  if (!liveDatabase || !firebase.auth().currentUser) throw new Error("Sign in before saving medication stock.");
+  let inventoryError = null;
+  const result = await liveDatabase.ref("medsync/medicationInventory").transaction(current => {
+    try { return save(current); }
+    catch(error) { inventoryError = error; return; }
+  });
+  if (!result.committed) throw inventoryError || new Error("Medication stock update was not saved.");
+  S.medicationInventory = normalizeMedicationInventory(result.snapshot.val());
+}
+
+function consumeLocalMedicationStock(eventId,medications){
+  const state = normalizeMedicationInventory(S.medicationInventory);
+  if (state.processedEventIds[eventId]) return state.processedEventIds[eventId].consumption;
+  const requested = normalizeMedicationList(medications), consumption = [];
+  requested.forEach(item => {
+    let medicine = state.medications.find(record => inventoryNameKey(record.name) === inventoryNameKey(item.name));
+    if (!medicine) {
+      medicine = {id:newMedicationId(),name:item.name,unit:"tablets",quantity:0,lowStockThreshold:5};
+      state.medications.push(medicine);
+    }
+    const deducted = Math.min(medicine.quantity,item.quantityPerPouch);
+    medicine.quantity = normalizeInventoryQuantity(medicine.quantity-deducted);
+    consumption.push({
+      name:medicine.name,unit:medicine.unit,quantityPerPouch:item.quantityPerPouch,
+      deducted,remaining:medicine.quantity
+    });
+  });
+  state.processedEventIds[eventId] = {recordedAtMs:Date.now(),consumption};
+  const recent = Object.entries(state.processedEventIds).sort((a,b) =>
+    Number(a[1] && a[1].recordedAtMs)-Number(b[1] && b[1].recordedAtMs)).slice(-500);
+  state.processedEventIds = Object.fromEntries(recent);
+  state.version += 1;
+  if (!state.createdAtMs) state.createdAtMs = Date.now();
+  S.medicationInventory = state;
+  return consumption;
+}
+
+async function processLiveMedicationEvent(eventId,event,schedule){
+  if (!liveDatabase || medicationEventProcessing.has(eventId)) return;
+  const medications = normalizeMedicationList(schedule.medications,schedule.name);
+  if (!medications.length) return;
+  medicationEventProcessing.add(eventId);
+  try {
+    let inventoryError = null;
+    const result = await liveDatabase.ref("medsync/medicationInventory").transaction(current => {
+      try {
+        const state = normalizeMedicationInventory(current);
+        if (state.processedEventIds[eventId]) return current;
+        if (!state.createdAtMs) state.createdAtMs = Date.now();
+        const consumption = [];
+        medications.forEach(item => {
+          let medicine = state.medications.find(record =>
+            inventoryNameKey(record.name) === inventoryNameKey(item.name));
+          if (!medicine) {
+            medicine = {id:newMedicationId(),name:item.name,unit:"tablets",quantity:0,lowStockThreshold:5};
+            state.medications.push(medicine);
+          }
+          const deducted = Math.min(medicine.quantity,item.quantityPerPouch);
+          medicine.quantity = normalizeInventoryQuantity(medicine.quantity-deducted);
+          consumption.push({
+            name:medicine.name,unit:medicine.unit,quantityPerPouch:item.quantityPerPouch,
+            deducted,remaining:medicine.quantity
+          });
+        });
+        state.processedEventIds[eventId] = {recordedAtMs:Date.now(),consumption};
+        const recent = Object.entries(state.processedEventIds).sort((a,b) =>
+          Number(a[1] && a[1].recordedAtMs)-Number(b[1] && b[1].recordedAtMs)).slice(-500);
+        state.processedEventIds = Object.fromEntries(recent);
+        state.version += 1;
+        return state;
+      } catch(error) {
+        inventoryError = error;
+        return;
+      }
+    });
+    if (!result.committed) throw inventoryError || new Error("Medication consumption could not be recorded.");
+    S.medicationInventory = normalizeMedicationInventory(result.snapshot.val());
+    const ledger = S.medicationInventory.processedEventIds[eventId];
+    if (ledger && ledger.consumption) {
+      await liveDatabase.ref("medsync/events/"+eventId).update({medicationConsumption:ledger.consumption});
+    }
+  } finally {
+    medicationEventProcessing.delete(eventId);
+  }
+}
+
+function processUnappliedMedicationEvents(rawEvents,schedules){
+  const inventory = normalizeMedicationInventory(S.medicationInventory);
+  if (!inventory.createdAtMs) return;
+  const scheduleById = new Map((Array.isArray(schedules) ? schedules : [])
+    .filter(schedule => schedule && typeof schedule.id === "string")
+    .map(schedule => [schedule.id,schedule]));
+  Object.entries(rawEvents || {}).forEach(([key,event]) => {
+    if (!event || !["dose_accessed","pouch_removed"].includes(event.type)) return;
+    const eventId = typeof event.eventId === "string" ? event.eventId : key;
+    if (!SAFE_KEY.test(eventId) || inventory.processedEventIds[eventId] ||
+        medicationEventProcessing.has(eventId) || !Number.isFinite(Number(event.receivedAtMs)) ||
+        Number(event.receivedAtMs) < inventory.createdAtMs || typeof event.scheduleId !== "string") return;
+    const schedule = scheduleById.get(event.scheduleId);
+    if (!schedule) return;
+    processLiveMedicationEvent(eventId,event,schedule).catch(error =>
+      setWriteStatus("Could not update medication stock for a confirmed pouch use: "+error.message,"error"));
+  });
+}
+
+function medicationSlots(c){
+  c = c && typeof c === "object" ? c : {};
+  const legacyTimes = normalizeSchedule(c.schedule);
+  const hasSlots = Array.isArray(c.slots) || (c.slots && typeof c.slots === "object");
+  const source = Array.isArray(c.slots) ? c.slots :
+    hasSlots ? ["slot1","slot2","slot3","slot4"].map(id => c.slots[id]) : [];
+  return [0,1,2,3].map(index => {
+    const raw = source[index] && typeof source[index] === "object" ? source[index] : {};
+    const storedCapacity = normalizeStock(raw.capacity, 100000) ??
+      (!hasSlots && index === 0 ? normalizeStock(c.capacity, 100000) : null);
+    const capacity = storedCapacity ?? 30;
+    const legacyMedicine = typeof raw.medicine === "string" ? raw.medicine :
+      (!hasSlots && index === 0 && typeof c.name === "string" ? c.name : "");
+    const medications = normalizeMedicationList(raw.medications,legacyMedicine);
+    const medicine = medications[0] ? medications[0].name : legacyMedicine;
+    const time = validDoseTime(raw.time) ? raw.time : (!hasSlots ? legacyTimes[index] || "" : "");
+    const stockLimit = capacity ?? 1000000;
+    const normalizeQuantity = value => normalizeStock(value,stockLimit);
+    const stock = normalizeQuantity(raw.stock) ??
+      (!hasSlots && index === 0 ? normalizeQuantity(c.stock) : null);
+    const lowStockAt = normalizeQuantity(raw.lowStockAt) ??
+      (!hasSlots && index === 0 ? normalizeQuantity(c.lowStockAt) : null) ?? Math.min(5, capacity ?? 5);
+    const pouch = POUCH_COLORS.includes(raw.pouch) ? raw.pouch :
+      (!hasSlots && index === 0 && POUCH_COLORS.includes(c.pouch) ? c.pouch : POUCH_COLORS[index]);
+    const enabled = raw.enabled === false ? false : Boolean(medicine || time || stock !== null);
+    return {
+      id:"slot"+(index+1),medicine,medications,time,pouch,stock,capacity,lowStockAt,enabled,
+      scheduleId:typeof raw.scheduleId === "string" ? raw.scheduleId : "",
+      days:Array.isArray(raw.days) ? raw.days : [0,1,2,3,4,5,6],
+      unit:"pouches"
+    };
+  });
+}
+const NAMED_COMPARTMENTS = {c1:"morningCompartment",c2:"afternoonCompartment",c3:"eveningCompartment"};
+function compartmentLabel(key,c){
+  if (Object.prototype.hasOwnProperty.call(NAMED_COMPARTMENTS,key)) return t(NAMED_COMPARTMENTS[key]);
+  return c && typeof c.name === "string" && c.name.trim() ? c.name : key;
+}
+const doseTimes = c => medicationSlots(c).filter(slot => slot.enabled && validDoseTime(slot.time)).map(slot => slot.time);
+function nextDose(c){
+  const now = new Date(), currentMinutes = now.getHours()*60 + now.getMinutes();
+  for (let dayOffset=0; dayOffset<7; dayOffset++) {
+    const weekday = (now.getDay()+dayOffset)%7;
+    const upcoming = medicationSlots(c).filter(slot => slot.enabled && validDoseTime(slot.time) &&
+      slot.days.includes(weekday)).map(slot => {
+        const [hour,minute] = slot.time.split(":").map(Number);
+        return {minutes:hour*60+minute,time:slot.time};
+      }).filter(item => dayOffset > 0 || item.minutes >= currentMinutes).sort((a,b) => a.minutes-b.minutes);
+    if (upcoming.length) return formatDoseTime(upcoming[0].time)+(dayOffset ? " +"+dayOffset+"d" : "");
+  }
+  return "-";
+}
+
+function applyLang(){
+  document.documentElement.lang = lang; $("#lang").value = lang;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  $("#enable").textContent = alertsOn ? t("enabled") : t("enable");
+  $("#viewMode").textContent = t(patientMode ? "guardianMode" : "patientMode");
+  render(true);
+}
+
+function render(force){
+  syncDataView();
+  const d = S.device || {}, now = Date.now(), on = d.lastSeen && now >= d.lastSeen && now - d.lastSeen < 90000;
+  $("#dot").className = "dot " + (on ? "on" : "off");
+  const connection = LIVE && firebaseConnected === false ? "Firebase disconnected" : (on ? t("online") : t("offline"));
+  $("#conn").textContent = connection + (d.lastSeen ? " - " + t("seen") + " " + ago(d.lastSeen) : "") +
+    (d.wifiRssi != null && Number.isFinite(Number(d.wifiRssi)) ? "  (" + Number(d.wifiRssi) + " dBm)" : "");
+  renderAlerts();
+  const editingComp = $("#comps").contains(document.activeElement) &&
+    ["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName);
+  if (force || !editingComp) renderComps();
+  renderLog(); renderPatient();
+  if (!$("#reportPanel").hidden) {
+    renderReportCompartments();
+    renderReportSlotChoices();
+    renderDailyReport();
+  }
+  if (!$("#medicationStockPanel").hidden) renderMedicationStock();
+}
+
+function activeAlerts(){
+  const now = Date.now(), a = [], cs = S.compartments || {};
+  S.events.filter(e => ["unexpected_access","missed_dose"].includes(e.type) && finiteTime(e.ts) && now - e.ts < 3600e3 && !dismissed.has(e.id))
+    .forEach(e => a.push({id:e.id, cls:"bad", text:t(e.type)+": "+(e.compartment ? compartmentLabel(e.compartment,cs[e.compartment]) : ""), ts:e.ts}));
+  Object.entries(cs).forEach(([k,c]) => {
+    if (!safeKey(k) || typeof c !== "object") return;
+    medicationSlots(c).forEach((slot,index) => {
+      if (liveProject && index > 0) return;
+      const id = "low_"+k+"_"+slot.id;
+      const stock = normalizeStock(slot.stock,slot.capacity ?? 1000000);
+      if (slot.enabled && stock != null && stock <= slot.lowStockAt && !dismissed.has(id))
+        a.push({id, cls:"", text:t("low_pouch_stock")+": "+(medicationSummary(slot.medications)||slot.medicine||t("slot"))+" ("+compartmentLabel(k,c)+") - "+stock+" "+t("pouchesUnit"), ts:0});
+    });
+  });
+  normalizeMedicationInventory(S.medicationInventory).medications.forEach(medicine => {
+    if (medicine.quantity <= medicine.lowStockThreshold && !dismissed.has("inventory_low_"+medicine.id))
+      a.push({
+        id:"inventory_low_"+medicine.id,cls:"",
+        text:t("low_medication_stock")+": "+medicine.name+" - "+medicine.quantity+" "+medicine.unit+
+          " ("+t("inventoryLowAt")+" "+medicine.lowStockThreshold+" "+medicine.unit+")",
+        ts:0
+      });
+  });
+  return a;
+}
+function renderAlerts(){
+  const a = activeAlerts();
+  const alertRegion = $("#alerts");
+  alertRegion.setAttribute("aria-label",t("alertsT"));
+  alertRegion.innerHTML = a.length
+    ? a.map(x => `<div class="al ${x.cls}"><span>${esc(x.text)}${x.ts?" ("+hhmm(x.ts)+")":""}</span><button type="button" class="ghost" data-dismiss="${esc(x.id)}">${t("dismiss")}</button></div>`).join("")
+    : `<div class="al fine">${t("none")}</div>`;
+}
+
+function renderComps(){
+  const cs = S.compartments || {};
+  $("#comps").innerHTML = Object.keys(cs).filter(safeKey).sort().map(k => {
+    const c = (cs[k] && typeof cs[k] === "object") ? cs[k] : {};
+    const slots = medicationSlots(c), configured = slots.filter(slot => slot.medicine || slot.stock !== null);
+    const capacity = liveProject ? (c.pouchCapacity ?? null) : configured.reduce((sum,slot) => sum + slot.capacity, 0);
+    const knownStock = configured.filter(slot => slot.stock !== null);
+    const stock = liveProject ? c.stockQuantity : knownStock.reduce((sum,slot) => sum + slot.stock, 0);
+    const pct = capacity && knownStock.length ? Math.max(0, Math.min(100, stock/capacity*100)) : 0;
+    const low = configured.some(slot => slot.stock !== null && slot.stock <= slot.lowStockAt), open = c.drawer === "open";
+    const drawerState = c.drawer === "open" ? t("open") : c.drawer === "closed" ? t("closed") : t("unknown");
+    const primarySlot = slots.find(slot => slot.medicine || slot.stock !== null) || slots[0];
+    const compColor = POUCH[primarySlot.pouch] || POUCH.blue || "#2a61c9";
+    const stockLabel = liveProject
+      ? (stock == null ? "—" : esc(String(stock)+" "+t("pouchesUnit")+" / "+(capacity ?? "—")+" "+t("pouchesUnit")))
+      : (knownStock.length ? stock+" "+t("pouchesUnit")+" / "+capacity+" "+t("pouchesUnit") : "—");
+    const slotPreview = slots.map((slot,index) => {
+      const color = POUCH[slot.pouch] || "#999";
+      return `<div class="slot-preview-item" title="${esc(medicationSummary(slot.medications) || t("slot")+" "+(index+1))}">
+        <i style="--slot-color:${color}"></i><b>${index+1}</b>
+        <span>${esc(formatDoseTime(slot.time))}</span>
+      </div>`;
+    }).join("");
+    const medicationDetails = slots.map((slot,index) => {
+      const summary = medicationSummary(slot.medications);
+      return summary ? t("slot")+" "+(index+1)+": "+summary : "";
+    }).filter(Boolean).join(" · ");
+    return `<article class="comp simple-comp" style="--comp-color:${compColor}"><div class="body">
+      <h3><span class="compartment-name">${esc(compartmentLabel(k,c))}</span><span class="tag ${open?"open":""}">${t("drawer")}: ${drawerState}</span></h3>
+      <div class="comp-medicine"><span>${esc(medicationDetails || t("noMedication"))}</span></div>
+      <div class="kv"><span>${t("drawer")}</span><b>${drawerState}</b></div>
+      <div class="comp-summary"><div class="kv"><span>${t("stockSummary")}</span><b>${stockLabel}</b></div>
+        <div class="bar"><i class="${low?"low":""}" style="width:${pct}%"></i></div></div>
+      <div class="slot-preview" aria-label="${esc(t("pouches"))}">${slotPreview}</div>
+      <button type="button" class="edit-stock ghost" data-edit-stock="${esc(k)}">${t("editStock")}</button>
+    </div></article>`;
+  }).join("");
+}
+
+function stopCameraStream(){
+  const image = $("#cameraImage");
+  image.onload = null;
+  image.onerror = null;
+  image.removeAttribute("src");
+  image.hidden = true;
+  $("#cameraPlaceholder").hidden = false;
+  $("#cameraStartButton").disabled = false;
+  $("#cameraStopButton").disabled = true;
+  $("#cameraStatus").textContent = $("#cameraUrlInput").value.trim() ? t("cameraSaved") : t("cameraNotConfigured");
+}
+
+function startCameraStream(url){
+  let parsed;
+  try { parsed = new URL(url); }
+  catch(_) { parsed = null; }
+  if (!parsed || !["http:","https:"].includes(parsed.protocol) || !parsed.hostname || parsed.username || parsed.password) {
+    $("#cameraStatus").textContent = t("cameraUrlInvalid");
+    return;
+  }
+  try {
+    localStorage.setItem("medsync.cameraStreamUrl",url);
+  } catch(error) {
+    $("#cameraStatus").textContent = t("cameraStorageError")+" "+error.message;
+    return;
+  }
+  const image = $("#cameraImage");
+  image.onload = () => { $("#cameraStatus").textContent = t("cameraActive"); };
+  image.onerror = () => {
+    image.hidden = true;
+    $("#cameraPlaceholder").hidden = false;
+    $("#cameraStartButton").disabled = false;
+    $("#cameraStopButton").disabled = true;
+    $("#cameraStatus").textContent = t("cameraFailed");
+  };
+  $("#cameraPlaceholder").hidden = true;
+  image.hidden = false;
+  $("#cameraStartButton").disabled = true;
+  $("#cameraStopButton").disabled = false;
+  $("#cameraStatus").textContent = t("cameraConnecting");
+  image.src = parsed.href;
+}
+
+function initializeCamera(){
+  try {
+    const savedUrl = localStorage.getItem("medsync.cameraStreamUrl") || "";
+    $("#cameraUrlInput").value = savedUrl;
+    $("#cameraStatus").textContent = savedUrl ? t("cameraSaved") : t("cameraNotConfigured");
+  } catch(error) {
+    $("#cameraStatus").textContent = t("cameraStorageError")+" "+error.message;
+  }
+}
+
+$("#cameraForm").addEventListener("submit", event => {
+  event.preventDefault();
+  startCameraStream($("#cameraUrlInput").value.trim());
+});
+$("#cameraStopButton").addEventListener("click", stopCameraStream);
+
+function renderPatient(){
+  const cs = S.compartments || {}, now = new Date(), current = now.getHours()*60 + now.getMinutes(), doses = [];
+  Object.keys(cs).filter(safeKey).forEach(k => {
+    const c = cs[k] && typeof cs[k] === "object" ? cs[k] : {};
+    medicationSlots(c).filter(slot => slot.enabled && validDoseTime(slot.time)).forEach(slot => {
+      const [hour, minute] = slot.time.split(":").map(Number);
+      doses.push({
+        key:k,name:medicationSummary(slot.medications) || slot.medicine || compartmentLabel(k,c),time:formatDoseTime(slot.time),
+        minutes:hour*60+minute,color:POUCH[slot.pouch] || "#0f6e66",
+        days:slot.days
+      });
+    });
+  });
+  const todayDoses = doses.filter(dose => dose.days.includes(now.getDay()))
+    .sort((a,b) => a.minutes-b.minutes || a.name.localeCompare(b.name));
+  let next = null;
+  for (let dayOffset=0; dayOffset<7 && !next; dayOffset++) {
+    const weekday = (now.getDay()+dayOffset)%7;
+    next = doses.filter(dose => dose.days.includes(weekday) &&
+      (dayOffset > 0 || dose.minutes >= current))
+      .sort((a,b) => a.minutes-b.minutes || a.name.localeCompare(b.name))
+      .map(dose => Object.assign({},dose,{dayOffset}))[0] || null;
+  }
+  $("#patientNext").innerHTML = next
+    ? `<div><h3>${t("yourNextDose")}${next.dayOffset===1?" - "+t("tomorrow"):next.dayOffset>1?" - "+esc(new Date(now.getFullYear(),now.getMonth(),now.getDate()+next.dayOffset).toLocaleDateString()):""}</h3><strong>${esc(next.time)}</strong><div class="dose-name">${esc(next.name)}</div></div>`
+    : `<div><h3>${t("yourNextDose")}</h3><div class="patient-empty">${t("noSchedule")}</div></div>`;
+  $("#patientPlan").innerHTML = todayDoses.length
+    ? todayDoses.map(d => `<article class="patient-dose" style="--dose-color:${d.color}"><time>${esc(d.time)}</time><p>${esc(d.name)}</p></article>`).join("")
+    : `<div class="patient-empty">${t("noSchedule")}</div>`;
+}
+
+function localDateValue(date){
+  return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
+}
+
+function renderReportCompartments(){
+  const select = $("#reportCompartment"), previous = select.value || "*";
+  const compartments = Object.keys(S.compartments || {}).filter(safeKey).sort();
+  select.innerHTML = `<option value="*">${t("allCompartments")}</option>` +
+    compartments.map(key => {
+      return `<option value="${esc(key)}">${esc(compartmentLabel(key,S.compartments[key]))}</option>`;
+    }).join("");
+  if (!reportCompartmentInitialized) {
+    select.value = compartments[0] || "*";
+    if (compartments.length) reportCompartmentInitialized = true;
+  } else {
+    select.value = previous === "*" || compartments.includes(previous) ? previous : compartments[0] || "*";
+  }
+}
+
+function reportSlotOptions(){
+  const compartments = S.compartments || {}, selectedCompartment = $("#reportCompartment").value || "*";
+  return Object.keys(compartments).filter(key => safeKey(key) && (selectedCompartment === "*" || key === selectedCompartment))
+    .sort().flatMap(key => {
+      const c = compartments[key] && typeof compartments[key] === "object" ? compartments[key] : {};
+      return medicationSlots(c).map((slot,index) => ({
+        key, slot, index, value:key+"|"+slot.id,
+        compartment:compartmentLabel(key,c)
+      })).filter(item => item.slot.enabled && (item.slot.medicine || validDoseTime(item.slot.time)));
+    });
+}
+
+function renderReportSlotChoices(options = {}){
+  const container = $("#reportSlots");
+  const hadOptions = !!container.querySelector('input[type="checkbox"]');
+  const selected = new Set([...container.querySelectorAll('input[type="checkbox"]:checked')].map(input => input.value));
+  const slots = reportSlotOptions();
+  const noMatches = options.defaultWhenNoMatch && selected.size > 0 && !slots.some(item => selected.has(item.value));
+  const selectAll = options.selectAll || !hadOptions || noMatches;
+  container.innerHTML = slots.length ? slots.map(item => `<label class="report-slot-choice">
+    <input type="checkbox" value="${esc(item.value)}" ${selectAll || (!options.selectNone && selected.has(item.value)) ? "checked" : ""}>
+    <span><b>${esc(item.compartment)} - ${t("slot")} ${item.index+1}</b>
+      <small>${esc(medicationSummary(item.slot.medications) || item.slot.medicine || t("medicine"))}${item.slot.time ? " - "+esc(formatDoseTime(item.slot.time)) : ""}</small></span>
+  </label>`).join("") : `<div class="report-empty">${t("reportNoSlots")}</div>`;
+}
+
+const REPORT_EVENT_TYPES = new Set(["scheduled_access","unexpected_access","missed_dose","dose_taken","pouch_removed","reminder","low_stock","restock"]);
+const reportLocale = () => lang === "ne" ? "ne-NP" : lang === "hi" ? "hi-IN" : lang === "ta" ? "ta-IN" : "en-US";
+function renderDailyReport(){
+  const output = $("#reportOutput"), dateValue = $("#reportDate").value;
+  const chosen = [...$("#reportSlots").querySelectorAll('input[type="checkbox"]:checked')]
+    .map(input => input.value).filter(value => {
+      const [key,slot] = value.split("|");
+      return safeKey(key) && /^slot[1-4]$/.test(slot);
+    });
+  if (!chosen.length) {
+    output.innerHTML = `<div class="report-empty">${t("reportNoSelection")}</div>`;
+    return;
+  }
+  const dayStart = new Date(dateValue+"T00:00:00");
+  if (!dateValue || !Number.isFinite(dayStart.getTime())) {
+    output.innerHTML = `<div class="report-empty">${t("reportNoActivityAny")}</div>`;
+    return;
+  }
+  const dayEnd = new Date(dayStart);
+  dayEnd.setDate(dayEnd.getDate()+1);
+  const chosenSet = new Set(chosen);
+  const chosenCompartments = new Set(chosen.map(value => value.split("|")[0]));
+  const dayEvents = S.events.filter(event => REPORT_EVENT_TYPES.has(event.type) &&
+    finiteTime(event.ts) >= dayStart.getTime() && finiteTime(event.ts) < dayEnd.getTime());
+  const slotEvents = dayEvents.filter(event => chosenSet.has(event.compartment+"|"+event.slot));
+  const unassignedEvents = dayEvents.filter(event => !event.slot && chosenCompartments.has(event.compartment));
+  const includedEvents = [...slotEvents,...unassignedEvents].sort((a,b) => a.ts-b.ts);
+  const dateLabel = dayStart.toLocaleDateString(reportLocale(), {year:"numeric",month:"long",day:"numeric"});
+  const eventRows = events => events.map(event => `<li><time>${hhmm(event.ts)}</time><span>${t(event.type)}</span></li>`).join("");
+  const cards = chosen.map(value => {
+    const [key,slotId] = value.split("|"), c = S.compartments[key] || {};
+    const slot = medicationSlots(c).find(item => item.id === slotId);
+    if (!slot) return "";
+    const events = slotEvents.filter(event => event.compartment === key && event.slot === slotId).sort((a,b) => a.ts-b.ts);
+    return `<article class="report-card">
+      <h3><span>${esc(compartmentLabel(key,c))} - ${t("slot")} ${Number(slotId.slice(-1))}</span><span>${esc(formatDoseTime(slot.time))}</span></h3>
+      <p>${esc(medicationSummary(slot.medications) || slot.medicine || t("medicine"))}</p>
+      <p>${t("reportStock")}: ${slot.stock === null ? "—" : slot.stock+" / "+slot.capacity+" "+t("pouchesUnit")}</p>
+      <p><b>${t("reportActivity")}</b></p>
+      ${events.length ? `<ul>${eventRows(events)}</ul>` : `<div class="report-empty">${t("reportNoActivity")}</div>`}
+    </article>`;
+  }).join("");
+  const unassigned = unassignedEvents.length ? `<section class="report-unassigned">
+    <h3>${t("reportUnassigned")}</h3><ul>${eventRows(unassignedEvents)}</ul>
+  </section>` : "";
+  output.innerHTML = `<div class="report-summary">
+    <div class="report-stat"><span>${t("reportDate")}</span><b>${esc(dateLabel)}</b></div>
+    <div class="report-stat"><span>${t("reportSlotsCount")}</span><b>${chosen.length}</b></div>
+    <div class="report-stat"><span>${t("reportEventsCount")}</span><b>${includedEvents.length}</b></div>
+    <div class="report-stat"><span>${t("reportTaken")}</span><b>${includedEvents.filter(event => event.type === "dose_taken").length}</b></div>
+    <div class="report-stat"><span>${t("reportMissed")}</span><b>${includedEvents.filter(event => event.type === "missed_dose").length}</b></div>
+  </div><div class="report-cards">${cards}</div>${unassigned}
+  ${includedEvents.length ? "" : `<div class="report-empty">${t("reportNoActivityAny")}</div>`}`;
+}
+
+function syncDataView(){
+  const loading = LIVE && !liveDataReady;
+  $("#loadingView").hidden = !loading;
+  $("#loadingPatient").hidden = !patientMode;
+  $("#loadingGuardian").hidden = patientMode;
+  $("#patientView").hidden = loading || !patientMode;
+  $("#guardianView").hidden = loading || patientMode;
+}
+
+function setViewMode(patient){
+  if (authRole === "patient") patient = true;
+  patientMode = patient;
+  syncDataView();
+  $("#viewMode").textContent = t(patient ? "guardianMode" : "patientMode");
+  $("#viewMode").setAttribute("aria-pressed", String(patient));
+}
+
+const GROUPS = {all:null, access:["scheduled_access","unexpected_access","dose_taken","pouch_removed"], warn:["unexpected_access","missed_dose","low_stock"]};
+function renderLog(){
+  if (!Object.prototype.hasOwnProperty.call(GROUPS,filter)) filter = "all";
+  $("#chips").innerHTML = Object.keys(GROUPS).map(g => `<button type="button" class="${filter===g?"on":""}" data-filter="${g}">${t(g)}</button>`).join("");
+  const cs = S.compartments || {}, g = GROUPS[filter];
+  const list = S.events.filter(e => !g || g.includes(e.type)).slice(-150).reverse();
+  const shown = list.slice(0,visibleLogCount);
+  $("#log").innerHTML = shown.length ? shown.map(e => {
+    const cls = ["unexpected_access","missed_dose"].includes(e.type) ? "bad" : e.type === "low_stock" ? "warn" : "";
+    const compartment = e.compartment ? compartmentLabel(e.compartment,cs[e.compartment]) : "";
+    const slot = e.slot ? medicationSlots(cs[e.compartment]||{})[Number(e.slot.slice(-1))-1] : null;
+    const isRemoval = ["dose_taken","pouch_removed"].includes(e.type);
+    const who = [compartment,slot && (isRemoval ? t("slot")+" "+Number(slot.id.slice(-1)) :
+      (medicationSummary(slot.medications) || slot.medicine))].filter(Boolean).join(" - ");
+    const consumption = e.medicationConsumption && Array.isArray(e.medicationConsumption) ?
+      e.medicationConsumption.map(item => item.name+": "+item.deducted+" "+item.unit).join(", ") :
+      (slot ? consumedMedicationSummary(slot.medications) : "");
+    const removal = isRemoval && slot ?
+      " - "+t("pouchRemovalDetails")+(consumption ? " - "+consumption : "") : "";
+    return `<li><time>${hhmm(e.ts)}</time><span><b class="${cls}">${t(e.type)}</b>${who?" - "+esc(who):""}${esc(removal)}</span></li>`;
+  }).join("") : `<li class="empty">${t("empty")}</li>`;
+  const readMoreButton = $("#readMoreLog");
+  readMoreButton.hidden = list.length <= 5;
+  readMoreButton.textContent = visibleLogCount >= list.length ? t("showLess") : t("readMore");
+}
+$("#readMoreLog").onclick = () => {
+  const count = Math.min(150,S.events.filter(event => !GROUPS[filter] || GROUPS[filter].includes(event.type)).length);
+  visibleLogCount = visibleLogCount >= count ? 5 : Math.min(count,visibleLogCount+5);
+  renderLog();
+};
+
+function renderMedicationStock(){
+  const medicines = normalizeMedicationInventory(S.medicationInventory).medications;
+  $("#medicationStockOutput").innerHTML = medicines.length ? medicines.map(medicine => {
+    const low = medicine.quantity <= medicine.lowStockThreshold;
+    return `<article class="medication-stock-card ${low?"low":""}">
+      <h3>${esc(medicine.name)}</h3>
+      <div class="medication-stock-count">${medicine.quantity}<small>${esc(medicine.unit)}</small></div>
+      <p>${t("inventoryLowAt")}: <b>${medicine.lowStockThreshold} ${esc(medicine.unit)}</b></p>
+      <span class="medication-stock-status">${t(low?"inventoryLow":"inventoryAvailable")}</span>
+      <button type="button" class="ghost" data-edit-inventory="${esc(medicine.id)}">${t("editInventoryMedication")}</button>
+    </article>`;
+  }).join("") : `<div class="medication-stock-empty">${t("inventoryNoItems")}</div>`;
+}
+
+async function saveMedsyncSlot(key, slotId, medications, time, pouch, quantity, lowStockAt, pouchCapacity){
+  if (!liveDatabase || !firebase.auth().currentUser) throw new Error("Sign in before saving Firebase data.");
+  const compartment = Number(key.slice(1));
+  const medicine = medications[0].name;
+  const currentSlots = medicationSlots(S.compartments[key] || {});
+  const selectedSlot = currentSlots.find(slot => slot.id === slotId);
+  if (!selectedSlot || ![1,2,3].includes(compartment)) throw new Error("The selected schedule slot is invalid.");
+
+  const scheduleRef = liveDatabase.ref("medsync/schedules");
+  let scheduleError = null;
+  const scheduleResult = await scheduleRef.transaction(current => {
+    const state = current || {version:0,schedules:[]};
+    if (!Number.isInteger(state.version) || state.version < 0 || !Array.isArray(state.schedules)) {
+      scheduleError = new Error("Stored schedule data is invalid.");
+      return;
+    }
+    const schedules = state.schedules.slice();
+    let index = selectedSlot.scheduleId ? schedules.findIndex(item => item && item.id === selectedSlot.scheduleId) : -1;
+    if (index < 0 && schedules.length >= 64) {
+      scheduleError = new Error("The schedule limit of 64 entries has been reached.");
+      return;
+    }
+    const existing = index >= 0 ? schedules[index] : null;
+    const id = existing && typeof existing.id === "string" ? existing.id :
+      (liveDatabase.ref("medsync/schedules").push().key);
+    const record = {
+      id,
+      name:medicine,
+      medications,
+      time,
+      days:Array.isArray(existing && existing.days) && existing.days.length ? existing.days : [0,1,2,3,4,5,6],
+      enabled:true,
+      compartment
+    };
+    if (index >= 0) schedules[index] = record;
+    else schedules.push(record);
+    return {version:state.version+1,updatedAtMs:Date.now(),schedules};
+  });
+  if (!scheduleResult.committed) throw scheduleError || new Error("Schedule update was not committed.");
+
+  const stockRef = liveDatabase.ref("medsync/stock");
+  let stockError = null;
+  const stockResult = await stockRef.transaction(current => {
+    const state = current || {version:0,compartments:[
+      {compartment:1,medicineName:"",quantity:0,unit:"pouches",pouchCapacity:30,lowStockThreshold:5,unitsPerAccess:1,color:"blue"},
+      {compartment:2,medicineName:"",quantity:0,unit:"pouches",pouchCapacity:30,lowStockThreshold:5,unitsPerAccess:1,color:"green"},
+      {compartment:3,medicineName:"",quantity:0,unit:"pouches",pouchCapacity:30,lowStockThreshold:5,unitsPerAccess:1,color:"orange"}
+    ],processedEventIds:{}};
+    if (!Number.isInteger(state.version) || state.version < 0 || !Array.isArray(state.compartments)) {
+      stockError = new Error("Stored stock data is invalid.");
+      return;
+    }
+    const records = state.compartments.map(item => Object.assign({},item));
+    let stockIndex = records.findIndex(item => Number(item.compartment) === compartment);
+    if (stockIndex < 0) {
+      stockError = new Error("The selected stock compartment is missing.");
+      return;
+    }
+    if (records.some((item,index) => index !== stockIndex && item.color === pouch)) {
+      stockError = new Error("Choose a pouch color not used by another compartment.");
+      return;
+    }
+    const previous = records[stockIndex];
+    records[stockIndex] = Object.assign({},previous,{
+      medicineName:medicine,
+      quantity,
+      unit:"pouches",
+      pouchCapacity,
+      lowStockThreshold:lowStockAt,
+      unitsPerAccess:1,
+      color:pouch
+    });
+    return {
+      version:state.version+1,
+      compartments:records,
+      processedEventIds:state.processedEventIds && typeof state.processedEventIds === "object" ?
+        state.processedEventIds : {}
+    };
+  });
+  if (!stockResult.committed) {
+    throw new Error("Schedule saved, but stock was not saved: "+(stockError ? stockError.message : "stock update was not committed."));
+  }
+  setWriteStatus("Saved schedule and stock to Firebase.","success");
+}
+
+/* ---------- 5. Guardian alerts (sound + browser notification) ---------- */
+function notify(e){
+  if (!alertsOn || !["unexpected_access","missed_dose","low_stock","reminder"].includes(e.type)) return;
+  try { const o = audio.createOscillator(), g = audio.createGain(); o.connect(g); g.connect(audio.destination);
+    o.frequency.value = 880; g.gain.value = .15; o.start(); o.stop(audio.currentTime + .4); } catch(_){}
+  if ("Notification" in window && Notification.permission === "granted")
+    new Notification(t("title"), {body:t(e.type), tag:e.id || e.type});
+}
+function showAlertModeNotice(){
+  const notice = $("#alertToggleNotice");
+  clearTimeout(alertNoticeTimer);
+  clearTimeout(alertNoticeHideTimer);
+  notice.hidden = false;
+  notice.classList.remove("show");
+  requestAnimationFrame(() => notice.classList.add("show"));
+  alertNoticeTimer = setTimeout(() => {
+    notice.classList.remove("show");
+    alertNoticeHideTimer = setTimeout(() => { notice.hidden = true; },180);
+  },2400);
+}
+$("#enable").onclick = async () => {
+  const button = $("#enable");
+  button.disabled = true;
+  try {
+    try { audio = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch(error) { setWriteStatus("Could not enable alert sounds: "+error.message,"error"); }
+    if ("Notification" in window && Notification.permission === "default") {
+      try { await Notification.requestPermission(); }
+      catch(error) { setWriteStatus("Could not request browser notification permission: "+error.message,"error"); }
+    }
+    if ("Notification" in window && Notification.permission === "denied")
+      setWriteStatus("Browser notifications are blocked. Enable them in browser settings.", "error");
+    alertsOn = true;
+    button.textContent = t("enabled");
+    showAlertModeNotice();
+  } finally {
+    button.disabled = false;
+  }
+};
+$("#viewMode").onclick = () => setViewMode(!patientMode);
+$("#reportDate").onchange = renderDailyReport;
+$("#reportCompartment").onchange = () => {
+  reportCompartmentInitialized = true;
+  renderReportSlotChoices({defaultWhenNoMatch:true});
+  renderDailyReport();
+};
+$("#reportSlots").onchange = renderDailyReport;
+
+function readStockMedicationInputs(){
+  return [...$("#stockEditMedicines").querySelectorAll(".medication-row")].map(row => ({
+    name:row.querySelector("[data-medication-name]").value.trim(),
+    quantityPerPouch:Number(row.querySelector("[data-quantity-per-pouch]").value)
+  }));
+}
+
+function renderStockMedicationInputs(medications, focusIndex = -1){
+  const entries = Array.isArray(medications) && medications.length ? medications : [{name:"",quantityPerPouch:1}];
+  const inventory = normalizeMedicationInventory(S.medicationInventory);
+  $("#inventoryMedicineNames").innerHTML = inventory.medications.map(item =>
+    `<option value="${esc(item.name)}"></option>`).join("");
+  $("#stockEditMedicines").innerHTML = entries.map((item,index) => `<div class="medication-row">
+    <label for="stockEditMedicine${index}">${t("medicineName")}
+      <input id="stockEditMedicine${index}" data-medication-name list="inventoryMedicineNames" maxlength="70" required value="${esc(item.name || "")}">
+    </label>
+    <label for="stockEditQuantityPerPouch${index}"><span data-medication-units>${t("quantityPerPouch")} (${esc(inventoryUnitFor(item.name))})</span>
+      <input id="stockEditQuantityPerPouch${index}" data-quantity-per-pouch type="number" min="0.001" max="${MAX_QUANTITY_PER_POUCH}" step="0.001" required value="${esc(item.quantityPerPouch || 1)}">
+    </label>
+    <button type="button" class="ghost" data-remove-medication="${index}" aria-label="${esc(t("removeMedication")+" "+(index+1))}">−</button>
+  </div>`).join("");
+  $("#addPouchMedication").disabled = entries.length >= MAX_MEDICATIONS_PER_POUCH;
+  if (focusIndex >= 0) $("#stockEditMedicine"+focusIndex).focus();
+}
+
+$("#stockEditMedicines").addEventListener("input", event => {
+  const input = event.target.closest && event.target.closest("[data-medication-name]");
+  if (!input) return;
+  const unitLabel = input.closest(".medication-row").querySelector("[data-medication-units]");
+  unitLabel.textContent = t("quantityPerPouch")+" ("+inventoryUnitFor(input.value.trim())+")";
+});
+
+$("#addPouchMedication").onclick = () => {
+  const entries = readStockMedicationInputs();
+  if (entries.length >= MAX_MEDICATIONS_PER_POUCH) return;
+  entries.push({name:"",quantityPerPouch:1});
+  renderStockMedicationInputs(entries,entries.length-1);
+};
+$("#stockEditMedicines").addEventListener("click", event => {
+  const button = event.target.closest && event.target.closest("[data-remove-medication]");
+  if (!button) return;
+  const entries = readStockMedicationInputs();
+  entries.splice(Number(button.dataset.removeMedication),1);
+  renderStockMedicationInputs(entries);
+});
+
+function openInventoryDialog(id = ""){
+  const inventory = normalizeMedicationInventory(S.medicationInventory);
+  const medication = id ? inventory.medications.find(item => item.id === id) : null;
+  if (id && !medication) return;
+  $("#inventoryEditId").value = medication ? medication.id : "";
+  $("#inventoryDialogTitle").dataset.t = medication ? "editInventoryMedication" : "addInventoryMedication";
+  $("#inventoryDialogTitle").textContent = t(medication ? "editInventoryMedication" : "addInventoryMedication");
+  $("#inventoryDialogSubtitle").textContent = t("inventoryDialogHelp");
+  $("#inventoryEditName").value = medication ? medication.name : "";
+  $("#inventoryEditName").readOnly = Boolean(medication);
+  $("#inventoryEditUnit").value = medication ? medication.unit : "tablets";
+  $("#inventoryEditQuantity").value = medication ? medication.quantity : 0;
+  $("#inventoryEditThreshold").value = medication ? medication.lowStockThreshold : 5;
+  $("#inventoryDialog").classList.add("open");
+  $("#inventoryEditName").focus();
+}
+
+function closeInventoryDialog(){
+  $("#inventoryDialog").classList.remove("open");
+  $("#inventoryEditName").readOnly = false;
+}
+
+$("#inventoryEditForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const id = $("#inventoryEditId").value;
+  try {
+    await saveMedicationInventoryRecord({
+      id:id || undefined,
+      name:$("#inventoryEditName").value.trim(),
+      unit:$("#inventoryEditUnit").value,
+      quantity:Number($("#inventoryEditQuantity").value),
+      lowStockThreshold:Number($("#inventoryEditThreshold").value)
+    });
+  } catch(error) {
+    setWriteStatus(error.message,"error");
+    return;
+  }
+  closeInventoryDialog();
+  setWriteStatus(t("inventorySaved"),"success");
+  renderMedicationStock();
+  renderAlerts();
+});
+
+$("#inventoryDialogCancel").onclick = closeInventoryDialog;
+$("#inventoryDialogClose").onclick = closeInventoryDialog;
+$("#inventoryDialog").addEventListener("click", event => {
+  if (event.target === $("#inventoryDialog")) closeInventoryDialog();
+});
+$("#addInventoryMedication").onclick = () => openInventoryDialog();
+$("#medicationStockOutput").addEventListener("click", event => {
+  const button = event.target.closest && event.target.closest("[data-edit-inventory]");
+  if (button) openInventoryDialog(button.dataset.editInventory);
+});
+
+function openStockDialog(key){
+  if (!safeKey(key) || !S.compartments[key]) return;
+  $("#stockEditCompartment").value = key;
+  $("#stockDialogSubtitle").textContent = compartmentLabel(key,S.compartments[key]);
+  [...$("#stockEditSlot").options].forEach((option,index) => { option.textContent = t("slot")+" "+(index+1); });
+  $("#stockEditSlot").value = "slot1";
+  loadStockDialogSlot();
+  $("#stockDialog").classList.add("open");
+  $("#stockEditMedicines input[data-medication-name]").focus();
+}
+
+function loadStockDialogSlot(){
+  const key = $("#stockEditCompartment").value, c = S.compartments[key];
+  if (!safeKey(key) || !c) return;
+  const slot = medicationSlots(c).find(item => item.id === $("#stockEditSlot").value);
+  if (!slot) return;
+  renderStockMedicationInputs(slot.medications);
+  $("#stockEditTime").value = slot.time ? formatDoseTime(slot.time) : "";
+  $("#stockEditQuantity").value = liveProject ? (c.stockQuantity ?? 0) : (slot.stock ?? 0);
+  $("#stockEditCapacity").value = (liveProject ? c.pouchCapacity : null) ?? slot.capacity ?? 30;
+  $("#stockEditThreshold").value = (liveProject ? c.lowStockAt : null) ?? slot.lowStockAt ?? 5;
+  $("#stockEditColor").value = POUCH_COLORS.includes(slot.pouch) ? slot.pouch : "blue";
+}
+
+$("#stockEditSlot").onchange = loadStockDialogSlot;
+function closeStockDialog(){
+  $("#stockDialog").classList.remove("open");
+}
+
+$("#stockDialogClose").onclick = closeStockDialog;
+$("#stockDialogCancel").onclick = closeStockDialog;
+$("#stockDialog").addEventListener("click", event => {
+  if (event.target === $("#stockDialog")) closeStockDialog();
+});
+$("#stockEditForm").onsubmit = async event => {
+  event.preventDefault();
+  const key = $("#stockEditCompartment").value;
+  if (!safeKey(key) || !S.compartments[key]) return;
+  const slotId = $("#stockEditSlot").value;
+  const slotIndex = Number(slotId.slice(-1)) - 1;
+  const c = S.compartments[key], slots = medicationSlots(c), selectedSlot = slots.find(slot => slot.id === slotId);
+  const medications = readStockMedicationInputs();
+  const time = parseDoseTime($("#stockEditTime").value);
+  const capacity = normalizeStock($("#stockEditCapacity").value,100000);
+  const quantity = normalizeStock($("#stockEditQuantity").value,capacity ?? 100000);
+  const threshold = normalizeStock($("#stockEditThreshold").value,capacity ?? 100000);
+  const color = $("#stockEditColor").value;
+  const medicationNames = medications.map(item => item.name.toLocaleLowerCase());
+  if (!selectedSlot || ![0,1,2,3].includes(slotIndex) || !medications.length ||
+      medications.length > MAX_MEDICATIONS_PER_POUCH ||
+      medications.some(item => !item.name || item.name.length > 70 || !Number.isFinite(item.quantityPerPouch) ||
+        item.quantityPerPouch <= 0 || item.quantityPerPouch > MAX_QUANTITY_PER_POUCH) ||
+      new Set(medicationNames).size !== medications.length || !validDoseTime(time) ||
+      !POUCH_COLORS.includes(color) || quantity === null || capacity === null || capacity < 1 || threshold === null ||
+      quantity > capacity || threshold > capacity) {
+    setWriteStatus("Enter the dose time like 8:00 AM, with unique medicines, valid per-pouch amounts, and pouch values in range.", "error");
+    return;
+  }
+  if (liveProject) {
+    try {
+      await ensureMedicationRecords(medications);
+      await saveMedsyncSlot(key,slotId,medications,time,color,quantity,threshold,capacity);
+    } catch(error) {
+      setWriteStatus(error.message,"error");
+      return;
+    }
+  } else {
+    await ensureMedicationRecords(medications);
+  }
+  const nextSlots = slots.map((slot,index) => index === slotIndex ? Object.assign({},slot,{
+    medicine:medications[0].name,medications,time,pouch:color,stock:quantity,capacity,lowStockAt:threshold,unit:"pouches",enabled:true
+  }) : slot);
+  c.slots = {};
+  nextSlots.forEach(slot => {
+    c.slots[slot.id] = {
+      scheduleId:slot.scheduleId,days:slot.days,medicine:slot.medicine,medications:slot.medications,time:slot.time,pouch:slot.pouch,
+      stock:slot.stock,capacity:slot.capacity,lowStockAt:slot.lowStockAt,unit:slot.unit,enabled:slot.enabled
+    };
+  });
+  c.schedule = normalizeSchedule(nextSlots.filter(slot => slot.enabled).map(slot => slot.time));
+  c.stock = nextSlots.filter(slot => slot.medicine || slot.stock !== null).reduce((sum,slot) => sum + (slot.stock ?? 0),0);
+  c.capacity = nextSlots.filter(slot => slot.medicine || slot.stock !== null).reduce((sum,slot) => sum + (slot.capacity ?? 0),0);
+  c.stockQuantity = liveProject ? quantity : c.stock;
+  c.pouchCapacity = liveProject ? capacity : null;
+  c.stockUnit = "pouches";
+  c.unitsPerAccess = 1;
+  c.lowStockAt = threshold;
+  closeStockDialog();
+  if (!liveProject) setWriteStatus("Stock updated.", "success");
+  render(true);
+};
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && $("#inventoryDialog").classList.contains("open")) {
+    closeInventoryDialog();
+    return;
+  }
+  if (event.key === "Escape" && $("#stockDialog").classList.contains("open")) closeStockDialog();
+  if (event.key === "Escape" && !$("#medicationStockPanel").hidden) {
+    $("#medicationStockPanel").hidden = true;
+    $("#openMedicationStock").setAttribute("aria-expanded","false");
+    $("#openMedicationStock").focus();
+  }
+});
+
+/* ---------- 6. Controls (write back to Firebase so the ESP32 can read them) ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.editStock && safeKey(b.dataset.editStock)) {
+    openStockDialog(b.dataset.editStock);
+    if (/^slot[1-4]$/.test(b.dataset.editSlot || "")) {
+      $("#stockEditSlot").value = b.dataset.editSlot;
+      loadStockDialogSlot();
+    }
+    return;
+  }
+  if (b.id === "openReports") {
+    $("#reportPanel").hidden = false;
+    b.setAttribute("aria-expanded","true");
+    if (!$("#reportDate").value) $("#reportDate").value = localDateValue(new Date());
+    renderReportCompartments();
+    renderReportSlotChoices();
+    renderDailyReport();
+    $("#reportDate").focus();
+    return;
+  }
+  if (b.id === "openMedicationStock") {
+    const opening = $("#medicationStockPanel").hidden;
+    $("#medicationStockPanel").hidden = !opening;
+    b.setAttribute("aria-expanded",String(opening));
+    if (opening) renderMedicationStock();
+    return;
+  }
+  if (b.hasAttribute("data-close-medication-stock")) {
+    $("#medicationStockPanel").hidden = true;
+    $("#openMedicationStock").setAttribute("aria-expanded","false");
+    $("#openMedicationStock").focus();
+    return;
+  }
+  if (b.hasAttribute("data-close-report")) {
+    $("#reportPanel").hidden = true;
+    $("#openReports").setAttribute("aria-expanded","false");
+    $("#openReports").focus();
+    return;
+  }
+  if (b.dataset.reportAction) {
+    renderReportSlotChoices({selectAll:b.dataset.reportAction === "all",selectNone:b.dataset.reportAction === "none"});
+    renderDailyReport();
+    return;
+  }
+  if (b.dataset.dismiss) { dismissed.add(b.dataset.dismiss); renderAlerts(); }
+  if (b.dataset.filter) { filter = b.dataset.filter; visibleLogCount = 5; renderLog(); }
+});
+$("#lang").onchange = e => {
+  lang = e.target.value;
+  try { localStorage.setItem("medsync.language.v1",lang); }
+  catch(error) { setWriteStatus("Could not save language preference: "+error.message,"error"); }
+  applyLang();
+};
+
+/* ---------- 7. Demo simulator (only when no Firebase config) ---------- */
+function startDemo(){
+  const now = Date.now();
+  const medication = (name,quantityPerPouch) => ({name,quantityPerPouch});
+  const pouch = (medications,time,color,stock) => ({
+    medicine:medications[0].name,medications,time,pouch:color,stock,capacity:30,lowStockAt:5,enabled:true
+  });
+  S.medicationInventory = {
+    version:1,createdAtMs:now-86400000,processedEventIds:{},
+    medications:[
+      {id:"demo-amlodipine",name:"Amlodipine",unit:"tablets",quantity:90,lowStockThreshold:15},
+      {id:"demo-metformin",name:"Metformin",unit:"tablets",quantity:135,lowStockThreshold:20},
+      {id:"demo-vitamin-d",name:"Vitamin D",unit:"capsules",quantity:8,lowStockThreshold:10},
+      {id:"demo-glimepiride",name:"Glimepiride",unit:"tablets",quantity:45,lowStockThreshold:8}
+    ]
+  };
+  S.compartments = {
+    c1:{name:"Blood pressure compartment",drawer:"closed",stock:56,capacity:90,lowStockAt:5,
+      slots:{slot1:pouch([medication("Amlodipine",1),medication("Vitamin D",1)],"08:00","blue",18),slot2:pouch([medication("Amlodipine",1)],"13:00","green",20),slot3:pouch([medication("Amlodipine",1),medication("Vitamin D",1)],"20:00","orange",18),slot4:pouch([medication("Amlodipine",1)],"22:00","purple",10)},
+      schedule:["08:00","13:00","20:00"],lastOpened:now-6*3600e3},
+    c2:{name:"Blood sugar compartment",drawer:"closed",stock:42,capacity:90,lowStockAt:5,
+      slots:{slot1:pouch([medication("Metformin",2),medication("Glimepiride",1)],"08:00","blue",16),slot2:pouch([medication("Metformin",1)],"13:00","green",22),slot3:pouch([medication("Metformin",2),medication("Glimepiride",1)],"20:00","orange",4),slot4:pouch([medication("Metformin",1)],"22:30","purple",8)},
+      schedule:["08:00","13:00","20:00"],lastOpened:now-20*3600e3},
+    c3:{name:"Evening medicine compartment",drawer:"closed",stock:51,capacity:90,lowStockAt:5,
+      slots:{slot1:pouch([medication("Vitamin D",1)],"08:30","blue",17),slot2:pouch([medication("Vitamin D",1)],"14:00","green",16),slot3:pouch([medication("Glimepiride",1)],"21:30","orange",18),slot4:pouch([medication("Vitamin D",1),medication("Glimepiride",1)],"23:00","purple",12)},
+      schedule:["08:30","14:00","21:30"]}
+  };
+  const initialDose = {id:"b",ts:now-5.9*3600e3,type:"dose_taken",compartment:"c1",slot:"slot1"};
+  initialDose.medicationConsumption = consumeLocalMedicationStock(initialDose.id,
+    S.compartments.c1.slots.slot1.medications);
+  S.events = [
+    {id:"a",ts:now-6*3600e3,type:"scheduled_access",compartment:"c1",slot:"slot1"},initialDose,
+    {id:"c",ts:now-3*3600e3,type:"missed_dose",compartment:"c2"},
+    {id:"d",ts:now-2*3600e3,type:"unexpected_access",compartment:"c3",slot:"slot2"},
+    {id:"e",ts:now-1.5*3600e3,type:"low_stock",compartment:"c3",slot:"slot1"},
+    {id:"f",ts:now-1*3600e3,type:"reminder",compartment:"c1",slot:"slot3"}];
+  const tick = () => {
+    S.device = {lastSeen:Date.now(), wifiRssi:-58};
+    const r = Math.random(), push = (type, comp, slot) => S.events.push({id:type+Date.now(), ts:Date.now(), type, compartment:comp, slot});
+    if (r < .2) { const k = "c"+(1+Math.floor(Math.random()*3)), c = S.compartments[k];
+      const slotId = "slot"+(1+Math.floor(Math.random()*3)), slot = c.slots[slotId];
+      c.drawer = "open"; c.lastOpened = Date.now(); push(Math.random()<.5?"scheduled_access":"unexpected_access", k, slotId);
+      setTimeout(() => {
+        c.drawer = "closed";
+        if (slot.stock > 0) {
+          slot.stock--;
+          c.stock--;
+          const event = {id:"dose_taken"+Date.now(),ts:Date.now(),type:"dose_taken",compartment:k,slot:slotId};
+          event.medicationConsumption = consumeLocalMedicationStock(event.id,slot.medications);
+          S.events.push(event);
+        }
+        render();
+      }, 4000); }
+    render();
+  };
+  tick(); setInterval(tick, 6000);
+}
+
+initializeCamera();
+applyLang();
+if (!LIVE) startDemo();
+setInterval(() => render(), 30000);
+</script>
+</body>
+</html>

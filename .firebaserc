@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "med-sync-5ae95"
+  },
+  "targets": {
+    "med-sync-5ae95": {
+      "hosting": {
+        "medsync-website": [
+          "med-sync-5ae95-dashboard"
+        ]
+      }
+    }
+  }
+}
