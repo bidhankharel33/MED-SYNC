@@ -39,7 +39,6 @@ header button{--button-shadow:rgba(0,0,0,.22);background:#fff;color:var(--ink);b
 .write-status.success{color:var(--ok)}
 :focus-visible{outline:3px solid #f5a623;outline-offset:2px}
 main{padding:20px}
-.demo{background:var(--warnbg);color:var(--warn);padding:8px 20px;font-size:.95rem}
 .layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:20px;align-items:stretch}
 @media(max-width:900px){.layout{grid-template-columns:1fr}}
 .layout>aside{display:flex;min-width:0}
@@ -295,7 +294,6 @@ header .login-link{color:#fff;text-decoration:none;border:1px solid #ffffff75;bo
     <button id="signOut" type="button" class="ghost" data-t="signOut"></button>
   </div>
 </div></header>
-<div class="demo" id="demo" hidden><div class="wrap" data-t="demo"></div></div>
 <div class="wrap"><p id="writeStatus" class="write-status" role="status" aria-live="polite"></p></div>
 <main><div class="wrap">
   <section id="loadingView" class="loading-view" role="status" aria-live="polite" aria-labelledby="loadingTitle">
@@ -563,7 +561,7 @@ const T = {
   empty:"No activity yet. Events appear here as the device reports them.",enable:"Turn on alerts",enabled:"Alerts on",lang:"Language",
   patientMode:"Patient view",guardianMode:"Guardian view",signin:"Sign in",signOut:"Sign out",patientTitle:"Your medicine, made simple",patientIntro:"Check what is coming up and see your daily medicine plan.",
   todayPlan:"Today's medicine plan",yourNextDose:"Your next dose",noSchedule:"No medicine times are set yet.",tomorrow:"Tomorrow",
-  demo:"Showing demo data. Add your Firebase settings in this file to go live.",bad:"Use times like 8:00 AM or 8:00 PM",pouch:"Pouch",
+  bad:"Use times like 8:00 AM or 8:00 PM",pouch:"Pouch",
   scheduled_access:"Scheduled access",unexpected_access:"Unexpected access",missed_dose:"Missed dose",dose_taken:"Dose taken",pouch_removed:"Pouch removed",
   reminder:"Reminder sent",motion:"Motion seen",human:"Person seen",low_stock:"Low stock",low_pouch_stock:"Low pouch stock",low_medication_stock:"Low medication stock",restock:"Restocked"},
  ne:{title:"MED-SYNC",sub:"औषधि बक्सको प्रत्यक्ष अनुगमन",online:"उपकरण अनलाइन",offline:"उपकरण अफलाइन",seen:"पछिल्लो पटक देखिएको",
@@ -574,7 +572,7 @@ const T = {
   empty:"अहिलेसम्म कुनै गतिविधि छैन।",enable:"सूचना खोल्नुहोस्",enabled:"सूचना चालु",lang:"भाषा",
   patientMode:"बिरामी दृश्य",guardianMode:"अभिभावक दृश्य",signin:"लगइन",patientTitle:"तपाईंको औषधि, सजिलो तरिकाले",patientIntro:"आगामी मात्रा र आजको औषधि तालिका हेर्नुहोस्।",
   todayPlan:"आजको औषधि तालिका",yourNextDose:"तपाईंको अर्को मात्रा",noSchedule:"औषधि खाने समय तय गरिएको छैन।",tomorrow:"भोलि",
-  demo:"डेमो डाटा देखाइँदैछ। प्रत्यक्ष गर्न यो फाइलमा Firebase सेटिङ राख्नुहोस्।",bad:"8:00 AM वा 8:00 PM जस्तै समय प्रयोग गर्नुहोस्",pouch:"थैली",
+  bad:"8:00 AM वा 8:00 PM जस्तै समय प्रयोग गर्नुहोस्",pouch:"थैली",
   scheduled_access:"तोकिएको समयमा खोलियो",unexpected_access:"अनपेक्षित रूपमा खोलियो",missed_dose:"मात्रा छुट्यो",dose_taken:"मात्रा लिइयो",pouch_removed:"थैली हटाइयो",
   reminder:"सम्झना पठाइयो",motion:"गति देखियो",human:"मानिस देखियो",low_stock:"भण्डार कम",low_pouch_stock:"थैली मौज्दात कम",low_medication_stock:"औषधि मौज्दात कम",restock:"भण्डार थपियो"},
  hi:{title:"MED-SYNC",sub:"दवा बॉक्स की लाइव निगरानी",online:"डिवाइस ऑनलाइन",offline:"डिवाइस ऑफ़लाइन",seen:"आखिरी बार देखा गया",
@@ -585,7 +583,7 @@ const T = {
   empty:"अभी तक कोई गतिविधि नहीं।",enable:"अलर्ट चालू करें",enabled:"अलर्ट चालू",lang:"भाषा",
   patientMode:"मरीज़ दृश्य",guardianMode:"अभिभावक दृश्य",signin:"साइन इन",patientTitle:"आपकी दवा, आसान तरीके से",patientIntro:"आने वाली खुराक और आज की दवा का समय देखें।",
   todayPlan:"आज की दवा का समय",yourNextDose:"आपकी अगली खुराक",noSchedule:"अभी दवा का कोई समय तय नहीं है।",tomorrow:"कल",
-  demo:"डेमो डेटा दिखाया जा रहा है। लाइव करने के लिए इस फ़ाइल में Firebase सेटिंग डालें।",bad:"8:00 AM या 8:00 PM जैसा समय डालें",pouch:"पाउच",
+  bad:"8:00 AM या 8:00 PM जैसा समय डालें",pouch:"पाउच",
   scheduled_access:"निर्धारित समय पर खुली",unexpected_access:"अनपेक्षित रूप से खुली",missed_dose:"खुराक छूटी",dose_taken:"खुराक ली गई",pouch_removed:"पाउच हटाया गया",
   reminder:"याद दिलाया गया",motion:"हलचल दिखी",human:"व्यक्ति दिखा",low_stock:"स्टॉक कम",low_pouch_stock:"पाउच स्टॉक कम",low_medication_stock:"दवा स्टॉक कम",restock:"स्टॉक भरा गया"},
  ta:{title:"MED-SYNC",sub:"மருந்துப் பெட்டியின் நேரடி கண்காணிப்பு",online:"சாதனம் இணைப்பில்",offline:"சாதனம் இணைப்பில் இல்லை",seen:"கடைசியாக",
@@ -596,7 +594,7 @@ const T = {
   empty:"இன்னும் செயல்பாடு எதுவுமில்லை.",enable:"எச்சரிக்கைகளை இயக்கு",enabled:"எச்சரிக்கை இயக்கத்தில்",lang:"மொழி",
   patientMode:"நோயாளர் பார்வை",guardianMode:"பாதுகாவலர் பார்வை",signin:"உள்நுழை",patientTitle:"மருந்தை எளிதாகப் பாருங்கள்",patientIntro:"அடுத்த டோஸையும் இன்றைய மருந்து அட்டவணையையும் பாருங்கள்.",
   todayPlan:"இன்றைய மருந்து அட்டவணை",yourNextDose:"அடுத்த டோஸ்",noSchedule:"மருந்து நேரங்கள் இன்னும் அமைக்கப்படவில்லை.",tomorrow:"நாளை",
-  demo:"டெமோ தரவு காட்டப்படுகிறது. நேரலைக்கு இந்தக் கோப்பில் Firebase அமைப்புகளைச் சேர்க்கவும்.",bad:"8:00 AM அல்லது 8:00 PM போல நேரம் கொடுக்கவும்",pouch:"பை",
+  bad:"8:00 AM அல்லது 8:00 PM போல நேரம் கொடுக்கவும்",pouch:"பை",
   scheduled_access:"திட்டமிட்ட நேரத்தில் திறப்பு",unexpected_access:"எதிர்பாராத திறப்பு",missed_dose:"டோஸ் தவறியது",dose_taken:"டோஸ் எடுக்கப்பட்டது",pouch_removed:"பை அகற்றப்பட்டது",
   reminder:"நினைவூட்டல் அனுப்பப்பட்டது",motion:"இயக்கம் தெரிந்தது",human:"நபர் தெரிந்தார்",low_stock:"இருப்பு குறைவு",low_pouch_stock:"பை இருப்பு குறைவு",low_medication_stock:"மருந்து இருப்பு குறைவு",restock:"இருப்பு நிரப்பப்பட்டது"}
 };
@@ -768,6 +766,8 @@ let S = {device:{}, compartments:{}, sensors:{}, medicationInventory:{version:0,
 const dismissed = new Set();
 let alertsOn = false, audio = null, write, update, firebaseConnected = null, liveDatabase = null;
 let liveDataReady = false;
+let liveLoadTimeout = null;
+let liveLoadState = null;
 const liveProject = LIVE && FIREBASE_CONFIG.projectId === "med-sync-5ae95";
 let authRole = "guardian";
 let writeStatusTimer;
@@ -779,12 +779,6 @@ function setWriteStatus(message, kind = ""){
   el.className = "write-status"+(kind ? " "+kind : "");
   clearTimeout(writeStatusTimer);
   if (message && kind !== "error") writeStatusTimer = setTimeout(() => { el.textContent = ""; el.className = "write-status"; }, 5000);
-}
-
-function setPath(path, val){            // demo-mode writer
-  const p = path.split("/"); let o = S;
-  p.slice(0,-1).forEach(k => o = (o[k] = o[k] || {}));
-  o[p[p.length-1]] = val; render();
 }
 
 function inventoryNameKey(name){
@@ -976,12 +970,30 @@ if (LIVE) {
       const liveData = {schedules:null,stock:null,deviceStatus:null,events:null,medicationInventory:null};
       const loaded = new Set();
       const approvalHint = " Verify this UID in Firebase Authentication, then approve it once at /medsyncAccess/"+user.uid+"/role as either \"guardian\" or \"patient\" after deploying the database rules.";
+      liveLoadState = liveData;
+      if (liveLoadTimeout) clearTimeout(liveLoadTimeout);
+      const finishLiveLoad = message => {
+        if (liveLoadTimeout) clearTimeout(liveLoadTimeout);
+        liveDataReady = true;
+        syncDataView();
+        try {
+          updateLiveState(liveLoadState || liveData);
+        } catch (error) {
+          setWriteStatus("Live data could not be rendered: "+error.message, "error");
+        }
+        syncDataView();
+        if (message) setWriteStatus(message, "error");
+      };
+      liveLoadTimeout = setTimeout(() => {
+        if (!liveDataReady) finishLiveLoad("Live data is taking longer than expected. Showing available data; updates will appear when Firebase resumes.");
+      }, 8000);
       const onData = key => snapshot => {
         liveData[key] = snapshot.val();
+        liveLoadState = {...liveData};
         loaded.add(key);
-        liveDataReady = loaded.size === 5;
         updateLiveState(liveData);
         if (loaded.size === 5) {
+          finishLiveLoad();
           if (Object.values(liveData).every(value => value === null)) {
             setWriteStatus("Firebase connected, but no data exists under /medsync yet. Check the database URL and data path.", "error");
           } else {
@@ -989,13 +1001,28 @@ if (LIVE) {
           }
         }
       };
-      db.ref("medsync/schedules").on("value", onData("schedules"), error => setWriteStatus("Could not read schedules ("+error.code+"): "+error.message+approvalHint,"error"));
-      db.ref("medsync/stock").on("value", onData("stock"), error => setWriteStatus("Could not read stock ("+error.code+"): "+error.message+approvalHint,"error"));
-      db.ref("medsync/medicationInventory").on("value", onData("medicationInventory"), error => setWriteStatus("Could not read medication inventory ("+error.code+"): "+error.message+approvalHint,"error"));
-      db.ref("medsync/deviceStatus").on("value", onData("deviceStatus"), error => setWriteStatus("Could not read device status ("+error.code+"): "+error.message+approvalHint,"error"));
+      const onReadError = (key,error) => {
+        liveLoadState = {...liveData};
+        loaded.add(key);
+        updateLiveState(liveData);
+        setWriteStatus("Could not read "+key+" ("+error.code+"): "+error.message+approvalHint,"error");
+        if (loaded.size === 5) finishLiveLoad();
+      };
+      db.ref("medsync/schedules").on("value", onData("schedules"), error => onReadError("schedules",error));
+      db.ref("medsync/stock").on("value", onData("stock"), error => onReadError("stock",error));
+      db.ref("medsync/medicationInventory").on("value", onData("medicationInventory"), error => onReadError("medicationInventory",error));
+      db.ref("medsync/deviceStatus").on("value", onData("deviceStatus"), error => onReadError("deviceStatus",error));
       db.ref("medsync/events").orderByChild("receivedAtMs").limitToLast(150)
-        .on("value", onData("events"), error => setWriteStatus("Could not read events ("+error.code+"): "+error.message+approvalHint,"error"));
-      db.ref(".info/connected").on("value", s => { firebaseConnected = !!s.val(); render(); });
+        .on("value", onData("events"), error => onReadError("events",error));
+      db.ref(".info/connected").on("value", s => {
+        firebaseConnected = !!s.val();
+        if (firebaseConnected && !liveDataReady) {
+          setTimeout(() => {
+            if (!liveDataReady) finishLiveLoad("Firebase connected, but some live data listeners are still settling.");
+          }, 1500);
+        }
+        render();
+      });
     } catch (error) {
       setWriteStatus("Could not load the signed-in account: "+error.message, "error");
       try {
@@ -1008,11 +1035,7 @@ if (LIVE) {
     }
   });
 } else {
-  write = setPath;
-  update = (path, val) => {
-    Object.entries(val).forEach(([key, child]) => setPath(path+"/"+key, child));
-  };
-  $("#demo").hidden = false;
+  window.location.replace("MED-SYNC-login.html");
 }
 
 /* ---------- 4. Rendering ---------- */
@@ -2027,68 +2050,13 @@ $("#lang").onchange = e => {
   applyLang();
 };
 
-/* ---------- 7. Demo simulator (only when no Firebase config) ---------- */
-function startDemo(){
-  const now = Date.now();
-  const medication = (name,quantityPerPouch) => ({name,quantityPerPouch});
-  const pouch = (medications,time,color,stock) => ({
-    medicine:medications[0].name,medications,time,pouch:color,stock,capacity:30,lowStockAt:5,enabled:true
-  });
-  S.medicationInventory = {
-    version:1,createdAtMs:now-86400000,processedEventIds:{},
-    medications:[
-      {id:"demo-amlodipine",name:"Amlodipine",unit:"tablets",quantity:90,lowStockThreshold:15},
-      {id:"demo-metformin",name:"Metformin",unit:"tablets",quantity:135,lowStockThreshold:20},
-      {id:"demo-vitamin-d",name:"Vitamin D",unit:"capsules",quantity:8,lowStockThreshold:10},
-      {id:"demo-glimepiride",name:"Glimepiride",unit:"tablets",quantity:45,lowStockThreshold:8}
-    ]
-  };
-  S.compartments = {
-    c1:{name:"Blood pressure compartment",drawer:"closed",stock:56,capacity:90,lowStockAt:5,
-      slots:{slot1:pouch([medication("Amlodipine",1),medication("Vitamin D",1)],"08:00","blue",18),slot2:pouch([medication("Amlodipine",1)],"13:00","green",20),slot3:pouch([medication("Amlodipine",1),medication("Vitamin D",1)],"20:00","orange",18),slot4:pouch([medication("Amlodipine",1)],"22:00","purple",10)},
-      schedule:["08:00","13:00","20:00"],lastOpened:now-6*3600e3},
-    c2:{name:"Blood sugar compartment",drawer:"closed",stock:42,capacity:90,lowStockAt:5,
-      slots:{slot1:pouch([medication("Metformin",2),medication("Glimepiride",1)],"08:00","blue",16),slot2:pouch([medication("Metformin",1)],"13:00","green",22),slot3:pouch([medication("Metformin",2),medication("Glimepiride",1)],"20:00","orange",4),slot4:pouch([medication("Metformin",1)],"22:30","purple",8)},
-      schedule:["08:00","13:00","20:00"],lastOpened:now-20*3600e3},
-    c3:{name:"Evening medicine compartment",drawer:"closed",stock:51,capacity:90,lowStockAt:5,
-      slots:{slot1:pouch([medication("Vitamin D",1)],"08:30","blue",17),slot2:pouch([medication("Vitamin D",1)],"14:00","green",16),slot3:pouch([medication("Glimepiride",1)],"21:30","orange",18),slot4:pouch([medication("Vitamin D",1),medication("Glimepiride",1)],"23:00","purple",12)},
-      schedule:["08:30","14:00","21:30"]}
-  };
-  const initialDose = {id:"b",ts:now-5.9*3600e3,type:"dose_taken",compartment:"c1",slot:"slot1"};
-  initialDose.medicationConsumption = consumeLocalMedicationStock(initialDose.id,
-    S.compartments.c1.slots.slot1.medications);
-  S.events = [
-    {id:"a",ts:now-6*3600e3,type:"scheduled_access",compartment:"c1",slot:"slot1"},initialDose,
-    {id:"c",ts:now-3*3600e3,type:"missed_dose",compartment:"c2"},
-    {id:"d",ts:now-2*3600e3,type:"unexpected_access",compartment:"c3",slot:"slot2"},
-    {id:"e",ts:now-1.5*3600e3,type:"low_stock",compartment:"c3",slot:"slot1"},
-    {id:"f",ts:now-1*3600e3,type:"reminder",compartment:"c1",slot:"slot3"}];
-  const tick = () => {
-    S.device = {lastSeen:Date.now(), wifiRssi:-58};
-    const r = Math.random(), push = (type, comp, slot) => S.events.push({id:type+Date.now(), ts:Date.now(), type, compartment:comp, slot});
-    if (r < .2) { const k = "c"+(1+Math.floor(Math.random()*3)), c = S.compartments[k];
-      const slotId = "slot"+(1+Math.floor(Math.random()*3)), slot = c.slots[slotId];
-      c.drawer = "open"; c.lastOpened = Date.now(); push(Math.random()<.5?"scheduled_access":"unexpected_access", k, slotId);
-      setTimeout(() => {
-        c.drawer = "closed";
-        if (slot.stock > 0) {
-          slot.stock--;
-          c.stock--;
-          const event = {id:"dose_taken"+Date.now(),ts:Date.now(),type:"dose_taken",compartment:k,slot:slotId};
-          event.medicationConsumption = consumeLocalMedicationStock(event.id,slot.medications);
-          S.events.push(event);
-        }
-        render();
-      }, 4000); }
-    render();
-  };
-  tick(); setInterval(tick, 6000);
-}
-
-initializeCamera();
+try {
+  const savedLang = localStorage.getItem("medsync.language.v1");
+  if (savedLang && Object.prototype.hasOwnProperty.call(T,savedLang)) lang = savedLang;
+} catch(error) {}
 applyLang();
-if (!LIVE) startDemo();
-setInterval(() => render(), 30000);
+initializeCamera();
+
 </script>
 </body>
 </html>
