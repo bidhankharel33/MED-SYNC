@@ -46,6 +46,11 @@ form{display:grid;gap:13px}
 label{display:block;font-weight:700;margin-bottom:5px}
 input{width:100%;font:inherit;color:var(--ink);padding:11px 12px;border:1px solid #9fb2b9;border-radius:9px;background:#fff}
 input::placeholder{color:#71848b}
+.password-field{position:relative}
+.password-field input{padding-right:68px}
+.password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);border:0;border-radius:6px;background:transparent;color:var(--teal);padding:5px 7px;font-size:.82rem;line-height:1.2;box-shadow:none}
+.password-toggle:hover:not(:disabled){transform:translateY(-50%)}
+.password-toggle:active:not(:disabled){transform:translateY(calc(-50% + 1px))}
 button{max-width:100%;white-space:nowrap;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 2px 6px var(--shadow-brand);transition:transform .16s var(--ease-ui),background-color .16s var(--ease-ui)}
 button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 10px var(--shadow-brand)}
 button:active:not(:disabled){transform:translateY(1px) scale(.98);box-shadow:0 1px 3px var(--shadow-brand)}
@@ -97,7 +102,7 @@ input{min-width:0}
       </div>
       <form id="customerForm" novalidate>
         <div><label for="customerEmail" data-i="email"></label><input id="customerEmail" name="email" type="email" autocomplete="username" required></div>
-        <div><label for="customerPassword" data-i="password"></label><input id="customerPassword" name="password" type="password" autocomplete="current-password" required></div>
+        <div><label for="customerPassword" data-i="password"></label><div class="password-field"><input id="customerPassword" name="password" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" data-password-toggle="customerPassword" aria-pressed="false" aria-label="Show password">Show</button></div></div>
         <label class="remember"><input id="rememberCustomer" type="checkbox"><span data-i="rememberCustomer"></span></label>
         <button class="submit" type="submit" data-i="customerSubmit"></button>
         <p id="customerStatus" class="status" role="status" aria-live="polite"></p>
@@ -110,7 +115,7 @@ input{min-width:0}
       </div>
       <form id="patientForm" novalidate>
         <div><label for="patientEmail" data-i="email"></label><input id="patientEmail" name="email" type="email" autocomplete="username" required></div>
-        <div><label for="patientPassword" data-i="password"></label><input id="patientPassword" name="password" type="password" autocomplete="current-password" required></div>
+        <div><label for="patientPassword" data-i="password"></label><div class="password-field"><input id="patientPassword" name="password" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" data-password-toggle="patientPassword" aria-pressed="false" aria-label="Show password">Show</button></div></div>
         <label class="remember"><input id="rememberPatient" type="checkbox"><span data-i="rememberPatient"></span></label>
         <button class="submit" type="submit" data-i="patientSubmit"></button>
         <p id="patientStatus" class="status" role="status" aria-live="polite"></p>
@@ -124,8 +129,8 @@ input{min-width:0}
       <form id="guardianSignupForm" novalidate>
         <div><label for="guardianName" data-i="fullName"></label><input id="guardianName" name="name" autocomplete="name" required></div>
         <div><label for="guardianSignupEmail" data-i="email"></label><input id="guardianSignupEmail" name="email" type="email" autocomplete="email" required></div>
-        <div><label for="guardianSignupPassword" data-i="password"></label><input id="guardianSignupPassword" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
-        <div><label for="guardianConfirmPassword" data-i="confirmPassword"></label><input id="guardianConfirmPassword" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+        <div><label for="guardianSignupPassword" data-i="password"></label><div class="password-field"><input id="guardianSignupPassword" name="password" type="password" minlength="8" autocomplete="new-password" required><button class="password-toggle" type="button" data-password-toggle="guardianSignupPassword" aria-pressed="false" aria-label="Show password">Show</button></div></div>
+        <div><label for="guardianConfirmPassword" data-i="confirmPassword"></label><div class="password-field"><input id="guardianConfirmPassword" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required><button class="password-toggle" type="button" data-password-toggle="guardianConfirmPassword" aria-pressed="false" aria-label="Show password">Show</button></div></div>
         <button class="submit" type="submit" data-i="createGuardian"></button>
         <p id="guardianSignupStatus" class="status" role="status" aria-live="polite"></p>
       </form>
@@ -138,8 +143,8 @@ input{min-width:0}
       <form id="patientSignupForm" novalidate>
         <div><label for="patientName" data-i="fullName"></label><input id="patientName" name="name" autocomplete="name" required></div>
         <div><label for="patientSignupEmail" data-i="email"></label><input id="patientSignupEmail" name="email" type="email" autocomplete="email" required></div>
-        <div><label for="patientSignupPassword" data-i="password"></label><input id="patientSignupPassword" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
-        <div><label for="patientConfirmPassword" data-i="confirmPassword"></label><input id="patientConfirmPassword" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+        <div><label for="patientSignupPassword" data-i="password"></label><div class="password-field"><input id="patientSignupPassword" name="password" type="password" minlength="8" autocomplete="new-password" required><button class="password-toggle" type="button" data-password-toggle="patientSignupPassword" aria-pressed="false" aria-label="Show password">Show</button></div></div>
+        <div><label for="patientConfirmPassword" data-i="confirmPassword"></label><div class="password-field"><input id="patientConfirmPassword" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required><button class="password-toggle" type="button" data-password-toggle="patientConfirmPassword" aria-pressed="false" aria-label="Show password">Show</button></div></div>
         <button class="submit" type="submit" data-i="createPatient"></button>
         <p id="patientSignupStatus" class="status" role="status" aria-live="polite"></p>
       </form>
@@ -152,16 +157,15 @@ input{min-width:0}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 const COPY = {
-  en:{title:"Sign in to MED-SYNC",intro:"Choose the sign-in form for your account.",notice:"Sign in with your MED-SYNC email and password. New accounts must be approved by the project owner before they can see any data.",customer:"Customer / caregiver",customerHelp:"For the person who manages schedules and receives alerts.",email:"Email address",password:"Password",rememberCustomer:"Remember this email on this device (password is never saved)",customerSubmit:"Continue as customer",patient:"Patient",patientHelp:"Use the patient ID and PIN provided during setup.",patientId:"Patient ID or registered phone",pin:"4–6 digit PIN",rememberPatient:"Remember this patient ID on this device (PIN is never saved)",patientSubmit:"Continue as patient",demo:"Open the dashboard demo",security:"Only the email you choose to remember is saved on this device. Passwords are never saved.",language:"Language",required:"Please complete the required fields.",badPin:"Enter a PIN containing 4 to 6 digits.",auth:"Signed in. Opening the dashboard…",storage:"Account identifier could not be remembered in this browser. Opening the dashboard without saving it."},
-  ne:{title:"MED-SYNC मा लगइन गर्नुहोस्",intro:"आफ्नो खाताको लागि उपयुक्त लगइन फाराम छान्नुहोस्।",notice:"आफ्नो MED-SYNC इमेल र पासवर्डले लगइन गर्नुहोस्। नयाँ खाताले कुनै पनि डेटा हेर्न अघि परियोजना मालिकबाट स्वीकृति पाउनुपर्छ।",customer:"ग्राहक / हेरचाहकर्ता",customerHelp:"तालिका व्यवस्थापन र सूचना प्राप्त गर्ने व्यक्तिका लागि।",email:"इमेल ठेगाना",password:"पासवर्ड",rememberCustomer:"यो उपकरणमा इमेल सम्झनुहोस् (पासवर्ड सुरक्षित हुँदैन)",customerSubmit:"ग्राहकको रूपमा अघि बढ्नुहोस्",patient:"बिरामी",patientHelp:"सेटअप गर्दा दिइएको बिरामी ID र PIN प्रयोग गर्नुहोस्।",patientId:"बिरामी ID वा दर्ता भएको फोन",pin:"४–६ अङ्कको PIN",rememberPatient:"यो उपकरणमा बिरामी ID सम्झनुहोस् (PIN सुरक्षित हुँदैन)",patientSubmit:"बिरामीको रूपमा अघि बढ्नुहोस्",demo:"ड्यासबोर्ड डेमो खोल्नुहोस्",security:"तपाईंले रोजेको इमेल मात्र यो उपकरणमा सुरक्षित हुन्छ। पासवर्ड कहिल्यै सुरक्षित गरिँदैन।",language:"भाषा",required:"कृपया आवश्यक विवरण भर्नुहोस्।",badPin:"४ देखि ६ अङ्कको PIN लेख्नुहोस्।",auth:"लगइन भयो। ड्यासबोर्ड खोल्दैछ…",storage:"यो ब्राउजरमा खाता पहिचान सम्झन सकिएन। सुरक्षित नगरी ड्यासबोर्ड खोल्दैछ।"},
-  hi:{title:"MED-SYNC में साइन इन करें",intro:"अपने खाते के लिए सही साइन-इन फ़ॉर्म चुनें।",notice:"अपने MED-SYNC ईमेल और पासवर्ड से साइन इन करें। नए खाते को कोई भी डेटा देखने से पहले प्रोजेक्ट मालिक की मंज़ूरी चाहिए।",customer:"ग्राहक / देखभालकर्ता",customerHelp:"समय-सारणी संभालने और अलर्ट पाने वाले व्यक्ति के लिए।",email:"ईमेल पता",password:"पासवर्ड",rememberCustomer:"इस डिवाइस पर ईमेल याद रखें (पासवर्ड सहेजा नहीं जाएगा)",customerSubmit:"ग्राहक के रूप में जारी रखें",patient:"मरीज़",patientHelp:"सेटअप के समय मिला मरीज़ ID और PIN इस्तेमाल करें।",patientId:"मरीज़ ID या पंजीकृत फ़ोन",pin:"4–6 अंकों का PIN",rememberPatient:"इस डिवाइस पर मरीज़ ID याद रखें (PIN सहेजा नहीं जाएगा)",patientSubmit:"मरीज़ के रूप में जारी रखें",demo:"डैशबोर्ड डेमो खोलें",security:"केवल वही ईमेल इस डिवाइस पर सहेजा जाता है जिसे आप याद रखने के लिए चुनते हैं। पासवर्ड कभी सहेजा नहीं जाता।",language:"भाषा",required:"कृपया सभी ज़रूरी फ़ील्ड भरें।",badPin:"4 से 6 अंकों का PIN दर्ज करें।",auth:"साइन इन हो गया। डैशबोर्ड खोला जा रहा है…",storage:"इस ब्राउज़र में खाता पहचान याद नहीं रखी जा सकी। बिना सहेजे डैशबोर्ड खोला जा रहा है।"},
-  ta:{title:"MED-SYNC-இல் உள்நுழைக",intro:"உங்கள் கணக்கிற்கான உள்நுழைவு படிவத்தைத் தேர்ந்தெடுக்கவும்.",notice:"உங்கள் MED-SYNC மின்னஞ்சல் மற்றும் கடவுச்சொல்லுடன் உள்நுழைக. புதிய கணக்குகள் தரவைப் பார்க்கும் முன் திட்ட உரிமையாளரின் ஒப்புதல் பெற வேண்டும்.",customer:"வாடிக்கையாளர் / பராமரிப்பாளர்",customerHelp:"அட்டவணையை நிர்வகித்து எச்சரிக்கைகளைப் பெறுபவருக்கு.",email:"மின்னஞ்சல் முகவரி",password:"கடவுச்சொல்",rememberCustomer:"இந்தச் சாதனத்தில் மின்னஞ்சலை நினைவில் கொள்ளவும் (கடவுச்சொல் சேமிக்கப்படாது)",customerSubmit:"வாடிக்கையாளராகத் தொடர்க",patient:"நோயாளர்",patientHelp:"அமைப்பின்போது வழங்கப்பட்ட நோயாளர் ID மற்றும் PIN-ஐப் பயன்படுத்தவும்.",patientId:"நோயாளர் ID அல்லது பதிவு செய்யப்பட்ட தொலைபேசி",pin:"4–6 இலக்க PIN",rememberPatient:"இந்தச் சாதனத்தில் நோயாளர் ID-ஐ நினைவில் கொள்ளவும் (PIN சேமிக்கப்படாது)",patientSubmit:"நோயாளராகத் தொடர்க",demo:"டாஷ்போர்டு மாதிரியைத் திற",security:"நீங்கள் தேர்ந்தெடுத்த மின்னஞ்சல் மட்டுமே இந்தச் சாதனத்தில் சேமிக்கப்படும். கடவுச்சொல் ஒருபோதும் சேமிக்கப்படாது.",language:"மொழி",required:"தேவையான விவரங்களை நிரப்பவும்.",badPin:"4 முதல் 6 இலக்க PIN-ஐ உள்ளிடவும்.",auth:"உள்நுழைந்தது. டாஷ்போர்டு திறக்கப்படுகிறது…",storage:"இந்த உலாவியில் கணக்கு அடையாளத்தை நினைவில் வைக்க முடியவில்லை. சேமிக்காமல் டாஷ்போர்டு திறக்கப்படுகிறது."}
+  en:{title:"Sign in to MED-SYNC",intro:"Choose the sign-in form for your account.",notice:"Sign in with your MED-SYNC email and password. New accounts must be approved by the project owner before they can see any data.",customer:"Customer / caregiver",customerHelp:"For the person who manages schedules and receives alerts.",email:"Email address",password:"Password",rememberCustomer:"Remember this email on this device (password is never saved)",customerSubmit:"Continue as customer",patient:"Patient",patientHelp:"Use the patient ID and PIN provided during setup.",patientId:"Patient ID or registered phone",pin:"4–6 digit PIN",rememberPatient:"Remember this patient ID on this device (PIN is never saved)",patientSubmit:"Continue as patient",security:"Only the email you choose to remember is saved on this device. Passwords are never saved.",language:"Language",required:"Please complete the required fields.",badPin:"Enter a PIN containing 4 to 6 digits.",auth:"Signed in. Opening the dashboard…",storage:"Account identifier could not be remembered in this browser. Opening the dashboard without saving it."},
+  ne:{title:"MED-SYNC मा लगइन गर्नुहोस्",intro:"आफ्नो खाताको लागि उपयुक्त लगइन फाराम छान्नुहोस्।",notice:"आफ्नो MED-SYNC इमेल र पासवर्डले लगइन गर्नुहोस्। नयाँ खाताले कुनै पनि डेटा हेर्न अघि परियोजना मालिकबाट स्वीकृति पाउनुपर्छ।",customer:"ग्राहक / हेरचाहकर्ता",customerHelp:"तालिका व्यवस्थापन र सूचना प्राप्त गर्ने व्यक्तिका लागि।",email:"इमेल ठेगाना",password:"पासवर्ड",rememberCustomer:"यो उपकरणमा इमेल सम्झनुहोस् (पासवर्ड सुरक्षित हुँदैन)",customerSubmit:"ग्राहकको रूपमा अघि बढ्नुहोस्",patient:"बिरामी",patientHelp:"सेटअप गर्दा दिइएको बिरामी ID र PIN प्रयोग गर्नुहोस्।",patientId:"बिरामी ID वा दर्ता भएको फोन",pin:"४–६ अङ्कको PIN",rememberPatient:"यो उपकरणमा बिरामी ID सम्झनुहोस् (PIN सुरक्षित हुँदैन)",patientSubmit:"बिरामीको रूपमा अघि बढ्नुहोस्",security:"तपाईंले रोजेको इमेल मात्र यो उपकरणमा सुरक्षित हुन्छ। पासवर्ड कहिल्यै सुरक्षित गरिँदैन।",language:"भाषा",required:"कृपया आवश्यक विवरण भर्नुहोस्।",badPin:"४ देखि ६ अङ्कको PIN लेख्नुहोस्।",auth:"लगइन भयो। ड्यासबोर्ड खोल्दैछ…",storage:"यो ब्राउजरमा खाता पहिचान सम्झन सकिएन। सुरक्षित नगरी ड्यासबोर्ड खोल्दैछ।"},
+  hi:{title:"MED-SYNC में साइन इन करें",intro:"अपने खाते के लिए सही साइन-इन फ़ॉर्म चुनें।",notice:"अपने MED-SYNC ईमेल और पासवर्ड से साइन इन करें। नए खाते को कोई भी डेटा देखने से पहले प्रोजेक्ट मालिक की मंज़ूरी चाहिए।",customer:"ग्राहक / देखभालकर्ता",customerHelp:"समय-सारणी संभालने और अलर्ट पाने वाले व्यक्ति के लिए।",email:"ईमेल पता",password:"पासवर्ड",rememberCustomer:"इस डिवाइस पर ईमेल याद रखें (पासवर्ड सहेजा नहीं जाएगा)",customerSubmit:"ग्राहक के रूप में जारी रखें",patient:"मरीज़",patientHelp:"सेटअप के समय मिला मरीज़ ID और PIN इस्तेमाल करें।",patientId:"मरीज़ ID या पंजीकृत फ़ोन",pin:"4–6 अंकों का PIN",rememberPatient:"इस डिवाइस पर मरीज़ ID याद रखें (PIN सहेजा नहीं जाएगा)",patientSubmit:"मरीज़ के रूप में जारी रखें",security:"केवल वही ईमेल इस डिवाइस पर सहेजा जाता है जिसे आप याद रखने के लिए चुनते हैं। पासवर्ड कभी सहेजा नहीं जाता।",language:"भाषा",required:"कृपया सभी ज़रूरी फ़ील्ड भरें।",badPin:"4 से 6 अंकों का PIN दर्ज करें।",auth:"साइन इन हो गया। डैशबोर्ड खोला जा रहा है…",storage:"इस ब्राउज़र में खाता पहचान याद नहीं रखी जा सकी। बिना सहेजे डैशबोर्ड खोला जा रहा है।"},
+  ta:{title:"MED-SYNC-இல் உள்நுழைக",intro:"உங்கள் கணக்கிற்கான உள்நுழைவு படிவத்தைத் தேர்ந்தெடுக்கவும்.",notice:"உங்கள் MED-SYNC மின்னஞ்சல் மற்றும் கடவுச்சொல்லுடன் உள்நுழைக. புதிய கணக்குகள் தரவைப் பார்க்கும் முன் திட்ட உரிமையாளரின் ஒப்புதல் பெற வேண்டும்.",customer:"வாடிக்கையாளர் / பராமரிப்பாளர்",customerHelp:"அட்டவணையை நிர்வகித்து எச்சரிக்கைகளைப் பெறுபவருக்கு.",email:"மின்னஞ்சல் முகவரி",password:"கடவுச்சொல்",rememberCustomer:"இந்தச் சாதனத்தில் மின்னஞ்சலை நினைவில் கொள்ளவும் (கடவுச்சொல் சேமிக்கப்படாது)",customerSubmit:"வாடிக்கையாளராகத் தொடர்க",patient:"நோயாளர்",patientHelp:"அமைப்பின்போது வழங்கப்பட்ட நோயாளர் ID மற்றும் PIN-ஐப் பயன்படுத்தவும்.",patientId:"நோயாளர் ID அல்லது பதிவு செய்யப்பட்ட தொலைபேசி",pin:"4–6 இலக்க PIN",rememberPatient:"இந்தச் சாதனத்தில் நோயாளர் ID-ஐ நினைவில் கொள்ளவும் (PIN சேமிக்கப்படாது)",patientSubmit:"நோயாளராகத் தொடர்க",security:"நீங்கள் தேர்ந்தெடுத்த மின்னஞ்சல் மட்டுமே இந்தச் சாதனத்தில் சேமிக்கப்படும். கடவுச்சொல் ஒருபோதும் சேமிக்கப்படாது.",language:"மொழி",required:"தேவையான விவரங்களை நிரப்பவும்.",badPin:"4 முதல் 6 இலக்க PIN-ஐ உள்ளிடவும்.",auth:"உள்நுழைந்தது. டாஷ்போர்டு திறக்கப்படுகிறது…",storage:"இந்த உலாவியில் கணக்கு அடையாளத்தை நினைவில் வைக்க முடியவில்லை. சேமிக்காமல் டாஷ்போர்டு திறக்கப்படுகிறது."}
 };
 Object.assign(COPY.en,{
   notice:"New accounts are stored in this browser only. This prototype does not protect real medical data; use a secure server for real accounts.",
   customer:"Guardian / caregiver",customerHelp:"For the person who manages schedules and receives alerts.",customerSubmit:"Continue as guardian",
-  guardianOption:"Guardian / caregiver",patientOption:"Patient",demoAccountsTitle:"Demo accounts — choose one to fill the sign-in form",
-  useGuardian:"Use guardian login",usePatient:"Use patient login",invalidLogin:"Those details do not match a demo account. Check the credentials or choose a sample account.",
+  guardianOption:"Guardian / caregiver",patientOption:"Patient",
   auth:"Account recognized. Opening the dashboard.",
   signInMode:"Sign in",signUpMode:"Sign up",fullName:"Full name",confirmPassword:"Confirm password",confirmPin:"Confirm PIN",
   signupPageTitle:"Create a MED-SYNC account",signupIntro:"Choose whether you are registering as a guardian or patient.",
@@ -174,8 +178,7 @@ Object.assign(COPY.en,{
 Object.assign(COPY.ne,{
   notice:"नयाँ खाता यो ब्राउजरमा मात्र सुरक्षित हुन्छ। यो नमुनाले वास्तविक स्वास्थ्य डेटा सुरक्षित गर्दैन; वास्तविक खाताका लागि सुरक्षित सर्भर चाहिन्छ।",
   customer:"अभिभावक / हेरचाहकर्ता",customerSubmit:"अभिभावकको रूपमा अघि बढ्नुहोस्",
-  guardianOption:"अभिभावक / हेरचाहकर्ता",patientOption:"बिरामी",demoAccountsTitle:"डेमो खाताहरू — लगइन फाराम भर्न छान्नुहोस्",
-  useGuardian:"अभिभावक लगइन",usePatient:"बिरामी लगइन",invalidLogin:"यी विवरण कुनै डेमो खातासँग मिलेनन्। विवरण जाँच्नुहोस् वा नमुना खाता छान्नुहोस्।",
+  guardianOption:"अभिभावक / हेरचाहकर्ता",patientOption:"बिरामी",
   auth:"खाता भेटियो। ड्यासबोर्ड खोल्दैछ।",
   signInMode:"लगइन",signUpMode:"दर्ता",fullName:"पूरा नाम",confirmPassword:"पासवर्ड पुष्टि गर्नुहोस्",confirmPin:"PIN पुष्टि गर्नुहोस्",
   signupPageTitle:"MED-SYNC खाता बनाउनुहोस्",signupIntro:"अभिभावक वा बिरामीको रूपमा दर्ता गर्न छान्नुहोस्।",
@@ -188,8 +191,7 @@ Object.assign(COPY.ne,{
 Object.assign(COPY.hi,{
   notice:"नए खाते केवल इसी ब्राउज़र में सहेजे जाते हैं। यह प्रोटोटाइप असली मेडिकल डेटा सुरक्षित नहीं करता; असली खातों के लिए सुरक्षित सर्वर ज़रूरी है।",
   customer:"अभिभावक / देखभालकर्ता",customerSubmit:"अभिभावक के रूप में जारी रखें",
-  guardianOption:"अभिभावक / देखभालकर्ता",patientOption:"मरीज़",demoAccountsTitle:"डेमो खाते — साइन-इन फ़ॉर्म भरने के लिए चुनें",
-  useGuardian:"अभिभावक लॉगिन",usePatient:"मरीज़ लॉगिन",invalidLogin:"यह जानकारी किसी डेमो खाते से मेल नहीं खाती। विवरण जाँचें या नमूना खाता चुनें।",
+  guardianOption:"अभिभावक / देखभालकर्ता",patientOption:"मरीज़",
   auth:"खाता मिल गया। डैशबोर्ड खोला जा रहा है।",
   signInMode:"साइन इन",signUpMode:"साइन अप",fullName:"पूरा नाम",confirmPassword:"पासवर्ड की पुष्टि करें",confirmPin:"PIN की पुष्टि करें",
   signupPageTitle:"MED-SYNC खाता बनाएँ",signupIntro:"अभिभावक या मरीज़ के रूप में पंजीकरण चुनें।",
@@ -202,8 +204,7 @@ Object.assign(COPY.hi,{
 Object.assign(COPY.ta,{
   notice:"புதிய கணக்குகள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும். இந்த மாதிரி உண்மையான மருத்துவத் தரவைப் பாதுகாக்காது; உண்மையான கணக்குகளுக்கு பாதுகாப்பான சேவையகம் தேவை.",
   customer:"பாதுகாவலர் / பராமரிப்பாளர்",customerSubmit:"பாதுகாவலராகத் தொடர்க",
-  guardianOption:"பாதுகாவலர் / பராமரிப்பாளர்",patientOption:"நோயாளர்",demoAccountsTitle:"மாதிரி கணக்குகள் — உள்நுழைவு படிவத்தை நிரப்பத் தேர்ந்தெடுக்கவும்",
-  useGuardian:"பாதுகாவலர் உள்நுழைவு",usePatient:"நோயாளர் உள்நுழைவு",invalidLogin:"இந்த விவரங்கள் மாதிரி கணக்குடன் பொருந்தவில்லை. விவரங்களைச் சரிபார்க்கவும் அல்லது மாதிரி கணக்கைத் தேர்ந்தெடுக்கவும்.",
+  guardianOption:"பாதுகாவலர் / பராமரிப்பாளர்",patientOption:"நோயாளர்",
   auth:"கணக்கு சரிபார்க்கப்பட்டது. டாஷ்போர்டு திறக்கப்படுகிறது.",
   signInMode:"உள்நுழை",signUpMode:"பதிவு செய்",fullName:"முழுப் பெயர்",confirmPassword:"கடவுச்சொல்லை உறுதிப்படுத்தவும்",confirmPin:"PIN-ஐ உறுதிப்படுத்தவும்",
   signupPageTitle:"MED-SYNC கணக்கை உருவாக்கு",signupIntro:"பாதுகாவலராகவோ நோயாளியாகவோ பதிவு செய்யத் தேர்ந்தெடுக்கவும்.",
@@ -457,6 +458,17 @@ document.querySelector("#patientSignupForm").addEventListener("submit", event =>
   event.preventDefault();
   createFirebaseAccount(event.currentTarget, "patient");
 });
+document.querySelectorAll("[data-password-toggle]").forEach(button => {
+  const input = document.getElementById(button.dataset.passwordToggle);
+  button.addEventListener("click", () => {
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    button.textContent = show ? "Hide" : "Show";
+    button.setAttribute("aria-pressed", String(show));
+    button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    input.focus();
+  });
+});
 firebaseAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(error => {
   console.error("Could not keep the Firebase sign-in active.", error);
   document.querySelector("#customerStatus").textContent = text("storage");
@@ -473,3 +485,4 @@ loadRemembered();
 </script>
 </body>
 </html>
+
