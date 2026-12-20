@@ -252,6 +252,10 @@ label{font-size:.88rem;color:var(--mute)}
 .next-dose h3{margin:0;font-size:1rem;color:var(--mute)}
 .next-dose strong{display:block;font-size:clamp(2rem,7vw,3rem);line-height:1.1;margin-top:5px}
 .next-dose .dose-name{font-size:1.1rem;margin-top:6px}
+.clock-section{margin:0 0 18px}
+.clock-output{display:grid;gap:4px}
+.clock-output strong{font-size:clamp(2.2rem,7vw,4rem);line-height:1;font-variant-numeric:tabular-nums}
+.clock-output p{margin:0;color:var(--mute)}
 .patient-plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .patient-dose{position:relative;overflow:hidden;padding:15px 16px 15px 20px;border:1px solid var(--line);border-radius:13px;background:#fff}
 .patient-dose:before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--dose-color,var(--teal))}
@@ -334,10 +338,18 @@ header .login-link{color:#fff;text-decoration:none;border:1px solid #ffffff75;bo
   <section id="patientView" class="patient-view" hidden>
     <div class="patient-hero"><h2 data-t="patientTitle"></h2><p data-t="patientIntro"></p></div>
     <div id="patientNext" class="next-dose" aria-live="polite"></div>
+    <section class="panel clock-section" aria-labelledby="patientClockTitle">
+      <h2 id="patientClockTitle" data-t="clockTitle"></h2>
+      <div id="patientClock" class="clock-output" aria-live="polite"></div>
+    </section>
     <section class="panel"><h2 data-t="todayPlan"></h2><div id="patientPlan" class="patient-plan"></div></section>
   </div>
   <div id="guardianView" hidden>
     <section id="alerts" aria-live="polite" tabindex="0" aria-label="Alerts"></section>
+    <section class="panel clock-section" aria-labelledby="guardianClockTitle">
+      <h2 id="guardianClockTitle" data-t="clockTitle"></h2>
+      <div id="guardianClock" class="clock-output" aria-live="polite"></div>
+    </section>
     <div class="report-entry">
       <button id="openReports" type="button" aria-expanded="false" aria-controls="reportPanel" data-t="dailyReports"></button>
       <button id="openMedicationStock" type="button" aria-expanded="false" aria-controls="medicationStockPanel" data-t="medicationStockButton"></button>
@@ -757,6 +769,18 @@ Object.assign(T.ta,{
   reportNoActivityAny:"தேர்ந்தெடுத்த இடங்கள் மற்றும் தேதிக்கு மருந்துச் செயல்பாடு இல்லை.",
   reportUnassigned:"பெட்டிச் செயல்பாடு (இடம் அடையாளம் காணப்படவில்லை)"
 });
+Object.assign(T.en,{
+  clockTitle:"Real-time clock",clockDate:"",clockSource:"Clock synchronized with Firebase server time.",clockFallback:"Using browser time; Firebase server clock unavailable."
+});
+Object.assign(T.ne,{
+  clockTitle:"वास्तविक समय घडी",clockDate:"",clockSource:"Firebase सर्भर समयसँग मिलाइएको घडी।",clockFallback:"ब्राउजर समय प्रयोग हुँदैछ; Firebase सर्भर घडी उपलब्ध छैन।"
+});
+Object.assign(T.hi,{
+  clockTitle:"वास्तविक समय घड़ी",clockDate:"",clockSource:"Firebase सर्वर समय के साथ सिंक घड़ी।",clockFallback:"ब्राउज़र समय उपयोग हो रहा है; Firebase सर्वर घड़ी उपलब्ध नहीं है।"
+});
+Object.assign(T.ta,{
+  clockTitle:"நேரடி கணினி நேரம்",clockDate:"",clockSource:"Firebase சேவையக நேரத்துடன் ஒத்திசைக்கப்பட்ட கடிகாரம்.",clockFallback:"உலாவி நேரம் பயன்படுத்தப்படுகிறது; Firebase சேவையக கடிகாரம் கிடைக்கவில்லை."
+});
 let lang = "en", filter = "all", patientMode = false, reportCompartmentInitialized = false;
 let visibleLogCount = 5;
 const t = k => (T[lang] && T[lang][k]) || T.en[k] || k;
@@ -945,6 +969,11 @@ if (LIVE) {
   firebase.initializeApp(FIREBASE_CONFIG);
   const db = firebase.database();
   liveDatabase = db;
+  db.ref(".info/serverTimeOffset").on("value", snapshot => {
+    firebaseServerTimeOffset = Number(snapshot.val()) || 0;
+    firebaseServerClockReady = true;
+    renderClock();
+  });
   const auth = firebase.auth();
   $("#signOut").onclick = () => auth.signOut()
     .then(() => window.location.replace("MED-SYNC-login.html"))
@@ -1464,6 +1493,21 @@ $("#cameraForm").addEventListener("submit", event => {
   startCameraStream($("#cameraUrlInput").value.trim());
 });
 $("#cameraStopButton").addEventListener("click", stopCameraStream);
+
+let firebaseServerTimeOffset = 0;
+let firebaseServerClockReady = false;
+
+function renderClock(){
+  const now = new Date(Date.now()+firebaseServerTimeOffset);
+  const time = now.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  const date = now.toLocaleDateString([], {weekday:"long",year:"numeric",month:"long",day:"numeric"});
+  const source = firebaseServerClockReady ? t("clockSource") : t("clockFallback");
+  ["guardianClock","patientClock"].forEach(id => {
+    const output = document.getElementById(id);
+    if (!output) return;
+    output.innerHTML = `<strong>${esc(time)}</strong><p>${esc(date)}</p><p>${esc(source)}</p>`;
+  });
+}
 
 function renderPatient(){
   const cs = S.compartments || {}, now = new Date(), current = now.getHours()*60 + now.getMinutes(), doses = [];
@@ -2063,9 +2107,11 @@ try {
   const savedLang = localStorage.getItem("medsync.language.v1");
   if (savedLang && Object.prototype.hasOwnProperty.call(T,savedLang)) lang = savedLang;
 } catch(error) {}
+setInterval(renderClock,1000);
 applyLang();
 initializeCamera();
 
 </script>
 </body>
 </html>
+
