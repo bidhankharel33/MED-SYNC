@@ -276,6 +276,17 @@ header .top,header .status,.layout,.layout>*,.camera-panel,.comp,.patient-view,.
 .patient-view[hidden]{display:none}
 header button.ghost{color:#fff;border-color:#ffffff75;background:transparent}
 header .login-link{color:#fff;text-decoration:none;border:1px solid #ffffff75;border-radius:8px;padding:5px 12px}
+  /* MED-SYNC: patient read-only interface */
+
+body.patient-readonly #comps .edit-stock,
+body.patient-readonly #addInventoryMedication,
+body.patient-readonly #medicationStockOutput [data-edit-inventory],
+body.patient-readonly #cameraForm,
+body.patient-readonly #alerts .al button,
+body.patient-readonly #stockDialog,
+body.patient-readonly #inventoryDialog {
+  display: none !important;
+}
 </style>
 </head>
 <body>
@@ -876,7 +887,7 @@ function normalizeMedicationInventory(value) {
     if (ids.has(id)) {
       throw new Error("Stored medication inventory contains duplicate ids.");
     }
-
+ 
     ids.add(id);
 
     const quantity = normalizeInventoryQuantity(item.quantity);
@@ -1221,6 +1232,9 @@ async function ensureMedicationRecords(medications){
 }
 
 async function saveMedicationInventoryRecord(record){
+  if (authRole === "patient") {
+  throw new Error("Patient accounts have read-only access.");
+}
   if (!record || typeof record.name !== "string" || !record.name.trim() || record.name.trim().length > 70 ||
       !INVENTORY_UNITS.includes(record.unit) || normalizeInventoryQuantity(record.quantity) === null ||
       normalizeInventoryQuantity(record.lowStockThreshold) === null)
@@ -1337,6 +1351,7 @@ async function processLiveMedicationEvent(eventId,event,schedule){
 }
 
 function processUnappliedMedicationEvents(rawEvents,schedules){
+  if (authRole === "patient") return;
   const inventory = normalizeMedicationInventory(S.medicationInventory);
   if (!inventory.createdAtMs) return;
   const scheduleById = new Map((Array.isArray(schedules) ? schedules : [])
@@ -1724,11 +1739,21 @@ function syncDataView(){
 }
 
 function setViewMode(patient){
-  if (authRole === "patient") patient = true;
+  if (authRole === "patient") patient = false;
+
   patientMode = patient;
+
+  document.body.classList.toggle(
+    "patient-readonly",
+    authRole === "patient"
+  );
+
   syncDataView();
-  $("#viewMode").textContent = t(patient ? "guardianMode" : "patientMode");
-  $("#viewMode").setAttribute("aria-pressed", String(patient));
+
+  const viewButton = $("#viewMode");
+  viewButton.hidden = authRole === "patient";
+  viewButton.textContent = t(patient ? "guardianMode" : "patientMode");
+  viewButton.setAttribute("aria-pressed", String(patient));
 }
 
 const GROUPS = {all:null, access:["scheduled_access","unexpected_access","dose_taken","pouch_removed"], warn:["unexpected_access","missed_dose","low_stock"]};
@@ -1777,6 +1802,10 @@ function renderMedicationStock(){
 }
 
 async function saveMedsyncSlot(key, slotId, medications, time, pouch, quantity, lowStockAt, pouchCapacity){
+  if (authRole === "patient") {
+    throw new Error("Patient accounts have read-only access.");
+  }
+
   if (!liveDatabase || !firebase.auth().currentUser) throw new Error("Sign in before saving Firebase data.");
   const compartment = Number(key.slice(1));
   const medicine = medications[0].name;
@@ -1962,6 +1991,7 @@ function updateInventoryInputPrecision(){
 }
 
 function openInventoryDialog(id = ""){
+  if (authRole === "patient") return;
   const inventory = normalizeMedicationInventory(S.medicationInventory);
   const medication = id ? inventory.medications.find(item => item.id === id) : null;
   if (id && !medication) return;
@@ -2019,6 +2049,7 @@ $("#medicationStockOutput").addEventListener("click", event => {
 });
 
 function openStockDialog(key){
+  if (authRole === "patient") return;
   if (!safeKey(key) || !S.compartments[key]) return;
   $("#stockEditCompartment").value = key;
   $("#stockDialogSubtitle").textContent = compartmentLabel(key,S.compartments[key]);
