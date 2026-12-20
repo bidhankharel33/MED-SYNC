@@ -487,10 +487,10 @@ header .login-link{color:#fff;text-decoration:none;border:1px solid #ffffff75;bo
         </select>
       </label>
       <label class="stock-dialog-field" for="inventoryEditQuantity"><span data-t="inventoryQuantity"></span>
-        <input id="inventoryEditQuantity" type="number" min="0" max="1000000" step="0.001" required>
+        <input id="inventoryEditQuantity" type="number" min="0" max="1000000" step="1" required>
       </label>
       <label class="stock-dialog-field" for="inventoryEditThreshold"><span data-t="inventoryLowAt"></span>
-        <input id="inventoryEditThreshold" type="number" min="0" max="1000000" step="0.001" required>
+        <input id="inventoryEditThreshold" type="number" min="0" max="1000000" step="1" required>
       </label>
       <div class="inventory-dialog-actions">
         <button id="inventoryDialogCancel" type="button" class="ghost" data-t="cancel"></button>
@@ -1837,6 +1837,12 @@ $("#stockEditMedicines").addEventListener("click", event => {
   renderStockMedicationInputs(entries);
 });
 
+function updateInventoryInputPrecision(){
+  const step = ["ml","drops"].includes($("#inventoryEditUnit").value) ? "0.001" : "1";
+  $("#inventoryEditQuantity").step = step;
+  $("#inventoryEditThreshold").step = step;
+}
+
 function openInventoryDialog(id = ""){
   const inventory = normalizeMedicationInventory(S.medicationInventory);
   const medication = id ? inventory.medications.find(item => item.id === id) : null;
@@ -1848,11 +1854,14 @@ function openInventoryDialog(id = ""){
   $("#inventoryEditName").value = medication ? medication.name : "";
   $("#inventoryEditName").readOnly = Boolean(medication);
   $("#inventoryEditUnit").value = medication ? medication.unit : "tablets";
+  updateInventoryInputPrecision();
   $("#inventoryEditQuantity").value = medication ? medication.quantity : 0;
   $("#inventoryEditThreshold").value = medication ? medication.lowStockThreshold : 5;
   $("#inventoryDialog").classList.add("open");
   $("#inventoryEditName").focus();
 }
+
+$("#inventoryEditUnit").addEventListener("change", updateInventoryInputPrecision);
 
 function closeInventoryDialog(){
   $("#inventoryDialog").classList.remove("open");
