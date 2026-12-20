@@ -813,31 +813,105 @@ function normalizeInventoryQuantity(value){
   return Number.isFinite(quantity) && quantity >= 0 && quantity <= 1000000 ?
     Math.round(quantity*1000)/1000 : null;
 }
-function normalizeMedicationInventory(value){
-  if (value == null) return {version:0,createdAtMs:0,medications:[],processedEventIds:{}};
-  if (!value || typeof value !== "object" || !Number.isInteger(value.version) || value.version < 0 ||
-      !Array.isArray(value.medications)) throw new Error("Stored medication inventory is malformed.");
-  const createdAtMs = Number.isSafeInteger(value.createdAtMs) && value.createdAtMs >= 0 ? value.createdAtMs : 0;
-  const names = new Set(), ids = new Set();
-  const medications = value.medications.map((item,index) => {
-    if (!item || typeof item !== "object" || typeof item.name !== "string" ||
-        !item.name.trim() || item.name.trim().length > 70)
+function normalizeMedicationInventory(value) {
+  if (value == null) {
+    return {
+      version: 0,
+      createdAtMs: 0,
+      medications: [],
+      processedEventIds: {}
+    };
+  }
+
+  if (
+    typeof value !== "object" ||
+    !Number.isInteger(value.version) ||
+    value.version < 0
+  ) {
+    throw new Error("Stored medication inventory is malformed.");
+  }
+
+  // Firebase RTDB converts empty arrays into null.
+  const medicationList =
+    value.medications == null ? [] : value.medications;
+
+  if (!Array.isArray(medicationList)) {
+    throw new Error("Stored medication inventory is malformed.");
+  }
+
+  const createdAtMs =
+    Number.isSafeInteger(value.createdAtMs) &&
+    value.createdAtMs >= 0
+      ? value.createdAtMs
+      : 0;
+
+  const names = new Set();
+  const ids = new Set();
+
+  const medications = medicationList.map((item, index) => {
+    if (
+      !item ||
+      typeof item !== "object" ||
+      typeof item.name !== "string" ||
+      !item.name.trim() ||
+      item.name.trim().length > 70
+    ) {
       throw new Error("Stored medication inventory contains an invalid name.");
-    const name = item.name.trim(), key = inventoryNameKey(name);
-    if (names.has(key)) throw new Error("Stored medication inventory contains duplicate medicine names.");
+    }
+
+    const name = item.name.trim();
+    const key = inventoryNameKey(name);
+
+    if (names.has(key)) {
+      throw new Error("Stored medication inventory contains duplicate medicine names.");
+    }
+
     names.add(key);
-    const id = typeof item.id === "string" && SAFE_KEY.test(item.id) ? item.id : "legacy_med_"+(index+1);
-    if (ids.has(id)) throw new Error("Stored medication inventory contains duplicate ids.");
+
+    const id =
+      typeof item.id === "string" && SAFE_KEY.test(item.id)
+        ? item.id
+        : "legacy_med_" + (index + 1);
+
+    if (ids.has(id)) {
+      throw new Error("Stored medication inventory contains duplicate ids.");
+    }
+
     ids.add(id);
+
     const quantity = normalizeInventoryQuantity(item.quantity);
     const lowStockThreshold = normalizeInventoryQuantity(item.lowStockThreshold);
-    if (quantity === null || lowStockThreshold === null || !INVENTORY_UNITS.includes(item.unit))
+
+    if (
+      quantity === null ||
+      lowStockThreshold === null ||
+      !INVENTORY_UNITS.includes(item.unit)
+    ) {
       throw new Error("Stored medication inventory contains invalid stock values.");
-    return {id,name,unit:item.unit,quantity,lowStockThreshold};
+    }
+
+    return {
+      id,
+      name,
+      unit: item.unit,
+      quantity,
+      lowStockThreshold
+    };
   });
-  const processedEventIds = value.processedEventIds && typeof value.processedEventIds === "object" &&
-    !Array.isArray(value.processedEventIds) ? value.processedEventIds : {};
-  return {version:value.version,createdAtMs,medications,processedEventIds};
+
+  const processedEventIds =
+    value.processedEventIds &&
+    typeof value.processedEventIds === "object" &&
+    !Array.isArray(value.processedEventIds)
+      ? value.processedEventIds
+      : {};
+
+  return {
+    version: value.version,
+    createdAtMs,
+    medications,
+    processedEventIds
+  };
 }
 
 function updateLiveState(data){
